@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const fmt  = (v) => v.toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
 const fmtN = (v, d = 2) => v.toLocaleString("pt-BR", { minimumFractionDigits:d, maximumFractionDigits:d });
@@ -22,6 +22,7 @@ const ACCENT2 = BLUE;     // consumíveis / gráfico secundário
 const SOLAR   = COPPER;   // energia solar
 const REVENDA = TERRA;    // aba Revenda
 const CUSTOM  = COPPER_L; // aba Personalizado
+const ESCALA  = BLUE;     // aba Escala
 
 const CARD_BASE = {
   background: "linear-gradient(180deg, rgba(26,30,46,0.86) 0%, rgba(13,12,10,0.94) 100%)",
@@ -29,6 +30,20 @@ const CARD_BASE = {
   borderRadius: 20,
   boxShadow: "0 20px 60px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.04)",
 };
+
+/* ── Regras de preço ──────────────────────────────────────────── */
+const PISO_HORA = 14;                                        // lucro mínimo por hora de máquina (R$)
+const MARKUP    = { varejo:350, revenda:250, atacado:150 };  // % sobre o custo
+const AMBER     = "#F2B33D";
+
+/* vermelho: prejuízo · amarelo: abaixo do piso por hora · verde: ok */
+function avaliar(preco, custo, material, horas) {
+  const lucroHora = horas > 0 ? (preco - material) / horas : 0;
+  const minimo    = Math.max(custo, PISO_HORA * horas + material);
+  if (preco < custo - 0.005) return { cor:DANGER, titulo:"Prejuízo: preço menor que o custo", lucroHora, minimo };
+  if (horas > 0 && lucroHora < PISO_HORA - 0.005) return { cor:AMBER, titulo:"Abaixo do piso por hora de máquina", lucroHora, minimo };
+  return { cor:SUCCESS, titulo:"Preço saudável", lucroHora, minimo };
+}
 
 /* ── Componentes base ─────────────────────────────────────────── */
 function Toggle({ value, onChange, label, color }) {
@@ -176,10 +191,10 @@ function TabBtn({ active, onClick, children, color }) {
 }
 
 /* ── ABA REVENDA ──────────────────────────────────────────────── */
-function TabelaRevenda({ custoBase, custoSetup }) {
-  const [mVar, setMVar] = useState(40);
-  const [mRev, setMRev] = useState(25);
-  const [mAta, setMAta] = useState(15);
+function TabelaRevenda({ custoBase, custoSetup, filamento, embalagem, horas }) {
+  const [mVar, setMVar] = useState(MARKUP.varejo);
+  const [mRev, setMRev] = useState(MARKUP.revenda);
+  const [mAta, setMAta] = useState(MARKUP.atacado);
   const [bulk, setBulk] = useState(10);
 
   const faixas = [
@@ -191,19 +206,18 @@ function TabelaRevenda({ custoBase, custoSetup }) {
     { label:"Atacado", qtd:100, icon:"📦", margem:mAta,  color:TERRA },
   ];
 
-  const calcUn = (qtd) => {
-    const desc = qtd >= 50 ? bulk/100 : qtd >= 10 ? (bulk/100)*0.5 : 0;
-    return custoBase*(1-desc) + custoSetup/qtd;
-  };
+  const descDe = (qtd) => qtd >= 50 ? bulk/100 : qtd >= 10 ? (bulk/100)*0.5 : 0;
+  // custoBase já contém o setup: tira e rateia pelo lote; desconto só no filamento
+  const calcUn = (qtd) => custoBase - custoSetup - filamento*descDe(qtd) + custoSetup/qtd;
   const base1 = calcUn(1);
 
   return (
     <div>
       <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:10, marginBottom:20 }}>
         {[
-          { label:"Margem Varejo",  value:mVar, set:setMVar, color:COPPER },
-          { label:"Margem Revenda", value:mRev, set:setMRev, color:COPPER_L },
-          { label:"Margem Atacado", value:mAta, set:setMAta, color:TERRA },
+          { label:"Markup Varejo",  value:mVar, set:setMVar, color:COPPER },
+          { label:"Markup Revenda", value:mRev, set:setMRev, color:COPPER_L },
+          { label:"Markup Atacado", value:mAta, set:setMAta, color:TERRA },
         ].map(m => (
           <div key={m.label} style={{
             background:`${m.color}0E`, border:`1px solid ${m.color}28`,
@@ -245,6 +259,7 @@ function TabelaRevenda({ custoBase, custoSetup }) {
           const pu   = cu*(1+f.margem/100);
           const eco  = ((base1-cu)/base1*100);
           const isBest = f.qtd === 25;
+          const st = avaliar(pu, cu, filamento*(1-descDe(f.qtd)) + embalagem, horas);
           return (
             <div key={i} style={{
               display:"grid", gridTemplateColumns:"80px 1fr 1fr 1fr 1fr",
@@ -275,7 +290,7 @@ function TabelaRevenda({ custoBase, custoSetup }) {
                 <div style={{ fontSize:10, color:"rgba(242,234,216,0.30)", marginTop:2 }}>{f.margem}%</div>
               </div>
               <div><span style={{ fontFamily:"'Inter',sans-serif", fontSize:13, color:f.color, fontVariantNumeric:"tabular-nums" }}>{fmt(pu*f.qtd)}</span></div>
-              <div><span style={{ fontFamily:"'Inter',sans-serif", fontSize:13, color:SUCCESS, fontVariantNumeric:"tabular-nums" }}>{fmt((pu-cu)*f.qtd)}</span></div>
+              <div><span style={{ fontFamily:"'Inter',sans-serif", fontSize:13, color:st.cor, fontVariantNumeric:"tabular-nums" }}>{fmt((pu-cu)*f.qtd)}</span><div style={{ fontSize:10, color:st.cor, marginTop:2 }}>{fmt(st.lucroHora)}/h</div></div>
             </div>
           );
         })}
@@ -595,12 +610,237 @@ function AbaPersonalizacao({ custoBase, margemBase }) {
 }
 
 /* ── APP PRINCIPAL ────────────────────────────────────────────── */
+/* ── ABA ESCALA ───────────────────────────────────────────────── */
+const TO_MM = { mm:1, cm:10, m:1000 };
+const MESA_A1 = 256; // mm — Bambu Lab A1
+
+function UnitPicker({ value, onChange, color }) {
+  const c = color || ESCALA;
+  return (
+    <div style={{ display:"inline-flex", padding:2, borderRadius:100, background:"rgba(242,234,216,0.045)", border:"1px solid rgba(242,234,216,0.12)" }}>
+      {["mm","cm","m"].map(u => (
+        <button
+          key={u} type="button" onClick={() => onChange(u)}
+          style={{
+            border:0, cursor:"pointer", borderRadius:100, padding:"4px 10px",
+            background: value === u ? c : "transparent",
+            color: value === u ? BG : "rgba(242,234,216,0.40)",
+            fontFamily:"'Inter',sans-serif", fontSize:12, fontWeight:600, outline:"none", transition:"all .2s",
+          }}
+        >
+          {u}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function BigInput({ id, label, value, onChange, unit, onUnit, color }) {
+  const c = color || ESCALA;
+  return (
+    <div style={{ marginBottom:14 }}>
+      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8, gap:10, flexWrap:"wrap" }}>
+        <label htmlFor={id} style={{ fontFamily:"'Jost',sans-serif", fontSize:10, letterSpacing:1.8, textTransform:"uppercase", fontWeight:700, color:"rgba(242,234,216,0.60)" }}>
+          {label}
+        </label>
+        <UnitPicker value={unit} onChange={onUnit} color={c} />
+      </div>
+      <input
+        id={id} type="number" inputMode="decimal" min="0" step="any" placeholder="0"
+        value={value} onChange={e => onChange(e.target.value)}
+        style={{
+          width:"100%", padding:"16px 18px", boxSizing:"border-box",
+          background:"rgba(242,234,216,0.045)", border:"1px solid rgba(242,234,216,0.12)", borderRadius:14,
+          color:PERG, fontFamily:"'Jost',sans-serif", fontSize:38, fontWeight:600, lineHeight:1,
+          textAlign:"center", fontVariantNumeric:"tabular-nums", outline:"none", WebkitAppearance:"none",
+        }}
+      />
+    </div>
+  );
+}
+
+function AbaEscala() {
+  const [orig, setOrig]       = useState("");
+  const [dest, setDest]       = useState("");
+  const [uOrig, setUOrig]     = useState("mm");
+  const [uDest, setUDest]     = useState("mm");
+  const [dims, setDims]       = useState(["", "", ""]);
+  const [copiado, setCopiado] = useState(false);
+
+  const o  = parseFloat(orig) * TO_MM[uOrig];
+  const d  = parseFloat(dest) * TO_MM[uDest];
+  const ok = o > 0 && d > 0;
+  const s  = ok ? d / o : NaN;
+
+  const dimsMm = dims.map(v => parseFloat(v));
+  const maior  = ok ? Math.max(d, ...dimsMm.filter(v => v > 0).map(v => v * s)) : 0;
+  const cabe   = maior <= MESA_A1;
+
+  const direcao = !ok
+    ? "Preencha os dois tamanhos"
+    : Math.abs(s - 1) < 0.0005 ? "Mesmo tamanho — nada a escalar"
+    : `${s > 1 ? "Ampliar" : "Reduzir"} a peça — ${fmtN(s, 2)}×`;
+
+  const copiar = () => {
+    if (!ok) return;
+    const txt = (s * 100).toFixed(2);
+    const done = () => { setCopiado(true); setTimeout(() => setCopiado(false), 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+    else done();
+  };
+  const limpar = () => { setOrig(""); setDest(""); setUOrig("mm"); setUDest("mm"); setDims(["", "", ""]); };
+
+  const fatos = [
+    { k:"Escala inversa",      v: ok ? `${fmtN(100 / s, 2)}%` : "—", s:"para voltar ao original" },
+    { k:"Mesa da A1 · 256 mm", v: ok ? (cabe ? "Cabe" : "Não cabe") : "—", s: ok ? `${fmtN(maior, 0)} mm no maior lado${cabe ? "" : " — dividir ou reduzir"}` : "", cor: ok ? (cabe ? SUCCESS : DANGER) : PERG },
+    { k:"Volume · peso",       v: ok ? `×${fmtN(s * s * s, 2)}` : "—", s:"escala ao cubo" },
+    { k:"Área · superfície",   v: ok ? `×${fmtN(s * s, 2)}` : "—", s:"escala ao quadrado" },
+  ];
+
+  const inputDim = {
+    width:"100%", boxSizing:"border-box", padding:"9px 12px", borderRadius:10,
+    background:"rgba(242,234,216,0.045)", border:"1px solid rgba(242,234,216,0.12)",
+    color:PERG, fontFamily:"'Inter',sans-serif", fontSize:14, fontVariantNumeric:"tabular-nums", outline:"none", WebkitAppearance:"none",
+  };
+  const btnBase = {
+    flex:"1 1 140px", padding:"11px 14px", borderRadius:12, cursor:"pointer",
+    fontFamily:"'Inter',sans-serif", fontSize:13, fontWeight:600, outline:"none",
+  };
+
+  return (
+    <div style={{ maxWidth:560, margin:"0 auto" }}>
+      <Card title="Calculadora de Escala" icon="📐" accent={ESCALA}>
+        <BigInput id="esc-orig" label="Tamanho original (100%)" value={orig} onChange={setOrig} unit={uOrig} onUnit={setUOrig} />
+        <div style={{ textAlign:"center", color:"rgba(242,234,216,0.35)", fontSize:18, lineHeight:1, margin:"-4px 0 10px" }}>↓</div>
+        <BigInput id="esc-dest" label="Tamanho desejado" value={dest} onChange={setDest} unit={uDest} onUnit={setUDest} />
+
+        <div aria-live="polite" style={{
+          textAlign:"center", padding:"20px 16px", borderRadius:14, marginBottom:14,
+          background:`${ESCALA}14`, border:`1px solid ${ESCALA}`,
+        }}>
+          <div style={{ fontFamily:"'Jost',sans-serif", fontSize:10, letterSpacing:2, textTransform:"uppercase", fontWeight:700, color:ESCALA }}>
+            Escala para o fatiador
+          </div>
+          <div style={{ fontFamily:"'Jost',sans-serif", fontSize:58, fontWeight:700, lineHeight:1.1, color:PERG, fontVariantNumeric:"tabular-nums" }}>
+            {ok ? fmtN(s * 100, 2) : "—"}<span style={{ fontSize:24, color:ESCALA, marginLeft:2 }}>%</span>
+          </div>
+          <div style={{ fontSize:13, color:"rgba(242,234,216,0.65)", fontFamily:"'Inter',sans-serif", marginTop:4 }}>{direcao}</div>
+        </div>
+
+        <div style={{ display:"flex", gap:10, flexWrap:"wrap", marginBottom:14 }}>
+          <button type="button" onClick={copiar} style={{ ...btnBase, background:ESCALA, border:`1px solid ${ESCALA}`, color:BG }}>
+            {copiado ? `Copiado: ${(s * 100).toFixed(2)}%` : "Copiar escala"}
+          </button>
+          <button type="button" onClick={limpar} style={{ ...btnBase, background:"transparent", border:"1px solid rgba(242,234,216,0.12)", color:PERG }}>
+            Limpar
+          </button>
+        </div>
+
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(200px, 1fr))", gap:10, marginBottom:14 }}>
+          {fatos.map(f => (
+            <div key={f.k} style={{ background:"rgba(242,234,216,0.045)", border:"1px solid rgba(242,234,216,0.10)", borderRadius:12, padding:"12px 14px" }}>
+              <div style={{ fontSize:10, letterSpacing:1.2, textTransform:"uppercase", color:"rgba(242,234,216,0.40)", fontFamily:"'Inter',sans-serif", fontWeight:600 }}>{f.k}</div>
+              <div style={{ fontSize:18, fontWeight:600, color: f.cor || PERG, fontFamily:"'Inter',sans-serif", fontVariantNumeric:"tabular-nums", marginTop:2 }}>{f.v}</div>
+              <div style={{ fontSize:12, color:"rgba(242,234,216,0.40)", fontFamily:"'Inter',sans-serif" }}>{f.s}</div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ borderTop:"1px solid rgba(242,234,216,0.07)", paddingTop:14 }}>
+          <div style={{ fontSize:12, color:"rgba(242,234,216,0.52)", fontFamily:"'Inter',sans-serif", fontWeight:600, marginBottom:10 }}>
+            Outras medidas da peça (opcional, em mm)
+          </div>
+          {["largura", "altura", "profundidade"].map((nome, i) => {
+            const v = dimsMm[i];
+            const out = ok && v > 0 ? `${fmtN(v * s, 1)} mm` : "—";
+            return (
+              <div key={nome} style={{ display:"grid", gridTemplateColumns:"1fr auto 1fr", alignItems:"center", gap:10, marginBottom:8 }}>
+                <input
+                  type="number" inputMode="decimal" min="0" step="any" placeholder={nome}
+                  aria-label={`${nome} em mm`} value={dims[i]}
+                  onChange={e => setDims(dims.map((x, j) => j === i ? e.target.value : x))}
+                  style={inputDim}
+                />
+                <span style={{ color:"rgba(242,234,216,0.35)" }}>→</span>
+                <div style={{ textAlign:"right", fontSize:14, fontWeight:600, color:PERG, fontFamily:"'Inter',sans-serif", fontVariantNumeric:"tabular-nums" }}>{out}</div>
+              </div>
+            );
+          })}
+        </div>
+
+        <InfoBox color={ESCALA}>
+          <strong>No Bambu Studio:</strong> selecione todas as partes da peça, abra Escala (tecla <strong>S</strong>), digite o valor em % e mantenha <strong>Uniforme</strong> marcado. Peças coladas: escalar as duas com o mesmo número.
+        </InfoBox>
+      </Card>
+    </div>
+  );
+}
+
+/* ── ABA CATÁLOGO ─────────────────────────────────────────────── */
+const CHAVE = "talharia.catalogo.v1";
+
+function lerCatalogo() {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHAVE) || "[]");
+    return Array.isArray(v) ? v : [];
+  } catch { return []; }
+}
+
+function baixarCSV(itens) {
+  const txt = (v) => {
+    const s = String(v);
+    return `"${(/^[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
+  };
+  const num = (v) => v.toFixed(2).replace(".", ",");
+  const linhas = [
+    ["Peça","Custo","Preço","Lucro por hora","Horas por peça","Salvo em"].join(";"),
+    ...itens.map(p => [txt(p.nome), num(p.custo), num(p.preco), num(p.lucroHora), num(p.horas), p.data].join(";")),
+  ];
+  const url = URL.createObjectURL(new Blob(["\uFEFF" + linhas.join("\r\n")], { type:"text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url; link.download = "catalogo-talharia.csv"; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function AbaCatalogo({ itens, onAbrir, onApagar }) {
+  const btn = {
+    padding:"9px 14px", borderRadius:10, cursor:"pointer", fontSize:12, fontWeight:600,
+    fontFamily:"'Inter',sans-serif", background:"transparent", border:`1px solid ${BORDER}`, color:PERG,
+  };
+  return (
+    <div style={{ maxWidth:860, margin:"0 auto" }}>
+      <Card title={`Catálogo de Peças (${itens.length})`} icon="🗂️" accent={COPPER}>
+        {itens.length === 0 && <InfoBox>Nenhuma peça salva. Na aba Custo, dê um nome à peça e clique em Salvar.</InfoBox>}
+        {itens.map(p => (
+          <div key={p.nome} style={{ display:"flex", flexWrap:"wrap", gap:12, alignItems:"center", justifyContent:"space-between", padding:"12px 0", borderBottom:"1px solid rgba(242,234,216,0.07)" }}>
+            <div style={{ minWidth:180 }}>
+              <div style={{ fontSize:14, fontWeight:600, color:PERG }}><span style={{ color:p.cor }}>● </span>{p.nome}</div>
+              <div style={{ fontSize:12, color:"rgba(242,234,216,0.50)", marginTop:4, fontVariantNumeric:"tabular-nums" }}>
+                custo {fmt(p.custo)} · <strong style={{ color:PERG }}>preço {fmt(p.preco)}</strong> · <span style={{ color:p.cor }}>{fmt(p.lucroHora)}/h</span>
+              </div>
+            </div>
+            <div style={{ display:"flex", gap:8 }}>
+              <button type="button" style={btn} onClick={() => onAbrir(p)}>Abrir</button>
+              <button type="button" style={{ ...btn, color:DANGER }} onClick={() => onApagar(p.nome)}>Apagar</button>
+            </div>
+          </div>
+        ))}
+        {itens.length > 0 && (
+          <button type="button" style={{ ...btn, marginTop:14 }} onClick={() => baixarCSV(itens)}>Baixar planilha (CSV)</button>
+        )}
+        <InfoBox>💾 O catálogo fica salvo só neste navegador, neste aparelho. Baixe a planilha de vez em quando como cópia.</InfoBox>
+      </Card>
+    </div>
+  );
+}
+
 export default function Calc3D() {
   const [aba, setAba]               = useState("custo");
   const [usaLeva, setUsaLeva]       = useState(false);
   const [pecasLeva, setPecasLeva]   = useState(4);
   const [horasLeva, setHorasLeva]   = useState(8);
   const [gramas, setGramas]         = useState(50);
+  const [gramasPlaca, setGramasPlaca] = useState(200);
   const [precoKg, setPrecoKg]       = useState(120);
   const [falha, setFalha]           = useState(10);
   const [usaMulticolor, setUsaMulticolor] = useState(false);
@@ -627,7 +867,35 @@ export default function Calc3D() {
   const [minInicio, setMinInicio]   = useState(8);
   const [minMonitor, setMinMonitor] = useState(5);
   const [minPos, setMinPos]         = useState(15);
-  const [margem, setMargem]         = useState(40);
+  const [margem, setMargem]         = useState(MARKUP.varejo);
+  const [precoManual, setPrecoManual] = useState(0);
+
+  /* ── catálogo ── */
+  const [nomePeca, setNomePeca] = useState("");
+  const [catalogo, setCatalogo] = useState([]);
+  const [aviso, setAviso]       = useState("");
+  useEffect(() => { setCatalogo(lerCatalogo()); }, []);
+
+  const campos = {
+    usaLeva:[usaLeva,setUsaLeva], pecasLeva:[pecasLeva,setPecasLeva], horasLeva:[horasLeva,setHorasLeva],
+    gramas:[gramas,setGramas], gramasPlaca:[gramasPlaca,setGramasPlaca], precoKg:[precoKg,setPrecoKg], falha:[falha,setFalha],
+    usaMulticolor:[usaMulticolor,setUsaMulticolor], numCores:[numCores,setNumCores], purgaTotal:[purgaTotal,setPurgaTotal],
+    horas:[horas,setHoras], watts:[watts,setWatts], usaSolar:[usaSolar,setUsaSolar], kwhRede:[kwhRede,setKwhRede],
+    kwhSolar:[kwhSolar,setKwhSolar], percSolar:[percSolar,setPercSolar], precoImp:[precoImp,setPrecoImp], vidaUtil:[vidaUtil,setVidaUtil],
+    precoBico:[precoBico,setPrecoBico], vidaBico:[vidaBico,setVidaBico], precoPlaca:[precoPlaca,setPrecoPlaca], vidaPlaca:[vidaPlaca,setVidaPlaca],
+    usaEmb:[usaEmb,setUsaEmb], precoEmb:[precoEmb,setPrecoEmb], freteEmb:[freteEmb,setFreteEmb], usaMO:[usaMO,setUsaMO],
+    valorHora:[valorHora,setValorHora], minPreparo:[minPreparo,setMinPreparo], minInicio:[minInicio,setMinInicio],
+    minMonitor:[minMonitor,setMinMonitor], minPos:[minPos,setMinPos], margem:[margem,setMargem], precoManual:[precoManual,setPrecoManual],
+  };
+
+  const gravar = (lista) => {
+    try { localStorage.setItem(CHAVE, JSON.stringify(lista)); }
+    catch { setAviso("Não consegui salvar neste navegador."); return false; }
+    setCatalogo(lista);
+    return true;
+  };
+
+  const jaExiste = catalogo.some(p => p.nome === nomePeca.trim());
 
   const horasEfetivas    = usaLeva ? horasLeva / pecasLeva : horas;
   const divisorLeva      = usaLeva ? pecasLeva : 1;
@@ -636,9 +904,10 @@ export default function Calc3D() {
   const cEnergia         = (energiaKwh*kwhEfetivo) / divisorLeva;
   const cEnergiaSemSolar = (energiaKwh*kwhRede) / divisorLeva;
   const economiaSolar    = cEnergiaSemSolar - cEnergia;
-  const gramasEfetivas   = gramas*(1+falha/100);
+  const gramasPeca       = usaLeva ? gramasPlaca / pecasLeva : gramas;
+  const gramasEfetivas   = gramasPeca*(1+falha/100);
   const cFilamento       = (gramasEfetivas/1000)*precoKg;
-  const cPurga           = usaMulticolor ? (purgaTotal/1000)*precoKg : 0;
+  const cPurga           = usaMulticolor ? ((purgaTotal/1000)*precoKg) / divisorLeva : 0;
   const cDeprec          = ((precoImp/vidaUtil)*(usaLeva ? horasLeva : horas)) / divisorLeva;
   const cConsumivel      = ((precoBico/vidaBico)*(usaLeva ? horasLeva : horas) + precoPlaca/vidaPlaca) / divisorLeva;
   const cEmb             = usaEmb ? precoEmb+freteEmb : 0;
@@ -647,7 +916,32 @@ export default function Calc3D() {
   const custoSetup       = usaMO ? (valorHora*((minPreparo+minInicio)/60)) / divisorLeva : 0;
   const total            = cFilamento+cPurga+cEnergia+cDeprec+cConsumivel+cEmb+cMO;
   const totalSemSolar    = cFilamento+cPurga+cEnergiaSemSolar+cDeprec+cConsumivel+cEmb+cMO;
-  const precoVenda       = total*(1+margem/100);
+  const precoSugerido    = total*(1+margem/100);
+  const precoVenda       = precoManual > 0 ? precoManual : precoSugerido;
+  const status           = avaliar(precoVenda, total, cFilamento+cPurga+cEmb, horasEfetivas);
+
+  const salvarPeca = () => {
+    const nome = nomePeca.trim();
+    if (!nome) { setAviso("Dê um nome à peça."); return; }
+    const item = {
+      nome, custo:total, preco:precoVenda, lucroHora:status.lucroHora, cor:status.cor, horas:horasEfetivas,
+      data:new Date().toLocaleDateString("pt-BR"),
+      campos:Object.fromEntries(Object.entries(campos).map(([k,[v]]) => [k, v])),
+    };
+    const lista = [...lerCatalogo().filter(p => p.nome !== nome), item].sort((x,y) => x.nome.localeCompare(y.nome, "pt-BR"));
+    if (gravar(lista)) setAviso(`"${nome}" salva no catálogo.`);
+  };
+
+  const abrirPeca = (p) => {
+    Object.entries(p.campos || {}).forEach(([k,v]) => campos[k]?.[1](v));
+    setNomePeca(p.nome);
+    setAviso("");
+    setAba("custo");
+  };
+
+  const apagarPeca = (nome) => {
+    if (window.confirm(`Apagar "${nome}" do catálogo?`)) gravar(lerCatalogo().filter(p => p.nome !== nome));
+  };
 
   const bars = [
     { label:"Filamento PLA", value:cFilamento,  color:COPPER },
@@ -714,6 +1008,8 @@ export default function Calc3D() {
         <TabBtn active={aba==="custo"}   onClick={() => setAba("custo")}   color={COPPER}>⚙️ Custo</TabBtn>
         <TabBtn active={aba==="revenda"} onClick={() => setAba("revenda")} color={TERRA}>📦 Revenda</TabBtn>
         <TabBtn active={aba==="custom"}  onClick={() => setAba("custom")}  color={COPPER_L}>💎 Personalizado</TabBtn>
+        <TabBtn active={aba==="escala"}  onClick={() => setAba("escala")}  color={ESCALA}>📐 Escala</TabBtn>
+        <TabBtn active={aba==="catalogo"} onClick={() => setAba("catalogo")} color={COPPER}>🗂️ Catálogo</TabBtn>
       </div>
 
       {/* ── ABA CUSTO ─────────────────────────────────────────── */}
@@ -757,6 +1053,7 @@ export default function Calc3D() {
                     </div>
                     {[
                       { icon:"🧵", label:"Filamento",   tipo:"individual",    desc:`cada peça usa ${fmtN(gramasEfetivas,1)}g` },
+                      ...(usaMulticolor ? [{ icon:"🎨", label:"Purga AMS", tipo:usaLeva ? "compartilhado" : "individual", desc:usaLeva ? `${purgaTotal}g ÷ ${pecasLeva} peças` : `${purgaTotal}g no total` }] : []),
                       { icon:"⚡", label:"Energia",     tipo:"compartilhado", desc:`${horasLeva}h ÷ ${pecasLeva} peças` },
                       { icon:"🖨️", label:"Depreciação", tipo:"compartilhado", desc:`${horasLeva}h ÷ ${pecasLeva} peças` },
                       { icon:"🔩", label:"Consumíveis", tipo:"compartilhado", desc:`rateado por peça` },
@@ -791,13 +1088,16 @@ export default function Calc3D() {
             </Card>
 
             <Card title="Filamento" icon="🧵" accent={COPPER}>
-              <Field label="Peso por peça" hint="(g cada)" value={gramas} onChange={setGramas} unit="g" step={0.5} />
+              {usaLeva
+                ? <Field label="Peso por placa" hint={usaMulticolor ? "(todas as peças, sem a purga)" : "(todas as peças)"} value={gramasPlaca} onChange={setGramasPlaca} unit="g" step={0.5} />
+                : <Field label="Peso por peça" hint="(g cada)" value={gramas} onChange={setGramas} unit="g" step={0.5} />
+              }
               <Field label="Preço do filamento" value={precoKg} onChange={setPrecoKg} unit="R$/kg" step={5} />
               <Field label="Taxa de falha / reimpressão" value={falha} onChange={setFalha} unit="%" step={1} />
               <InfoBox color={COPPER}>
                 <span style={{ color:COPPER }}>
                   {usaLeva
-                    ? `${pecasLeva} peças × ${fmtN(gramasEfetivas,1)}g = ${fmtN(gramasEfetivas*pecasLeva,1)}g total · ${fmt(cFilamento)} por peça`
+                    ? `Placa ${fmtN(gramasEfetivas*pecasLeva,1)}g com falha ÷ ${pecasLeva} peças = ${fmtN(gramasEfetivas,1)}g · ${fmt(cFilamento)} por peça`
                     : `Consumo real: ${fmtN(gramasEfetivas,1)}g · ${fmt(cFilamento)}`
                   }
                 </span>
@@ -993,9 +1293,9 @@ export default function Calc3D() {
             <Card title="Margem de Lucro" icon="📈" accent={COPPER}>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8, marginBottom:16 }}>
                 {[
-                  { label:"Varejo",  mult:8, pct:700, color:COPPER },
-                  { label:"Revenda", mult:4, pct:300, color:COPPER_L },
-                  { label:"Atacado", mult:3, pct:200, color:TERRA },
+                  { label:"Varejo",  pct:MARKUP.varejo,  color:COPPER },
+                  { label:"Revenda", pct:MARKUP.revenda, color:COPPER_L },
+                  { label:"Atacado", pct:MARKUP.atacado, color:TERRA },
                 ].map(p => {
                   const ativo = margem === p.pct;
                   return (
@@ -1013,7 +1313,7 @@ export default function Calc3D() {
                         {p.label}
                       </div>
                       <div style={{ fontSize:22, fontWeight:700, color: ativo ? p.color : PERG, fontFamily:"'Jost',sans-serif", lineHeight:1 }}>
-                        {p.mult}×
+                        {fmtN(1 + p.pct/100, 1)}×
                       </div>
                       <div style={{ fontSize:10, color:"rgba(242,234,216,0.35)", marginTop:4, fontFamily:"'Inter',sans-serif" }}>
                         {p.pct}% markup
@@ -1023,8 +1323,9 @@ export default function Calc3D() {
                 })}
               </div>
               <Field label="Markup personalizado" value={margem} onChange={setMargem} unit="%" step={5} />
+              <Field label="Preço que vou cobrar" hint="0 = usar o markup" value={precoManual} onChange={setPrecoManual} unit="R$" step={1} />
               <InfoBox color={COPPER}>
-                💡 <strong style={{color:COPPER}}>8× varejo</strong> = preço final 8x o custo. Clique num preset ou ajuste manualmente abaixo.
+                💡 <strong style={{color:COPPER}}>{MARKUP.varejo}% no varejo</strong> = preço final {fmtN(1 + MARKUP.varejo/100, 1)}× o custo. Clique num preset ou ajuste manualmente.
               </InfoBox>
             </Card>
           </div>
@@ -1057,7 +1358,7 @@ export default function Calc3D() {
 
               {[
                 { l:"Filamento PLA",                          v:cFilamento,  sub:`${fmtN(gramasEfetivas,1)}g · individual` },
-                ...(usaMulticolor ? [{ l:`Purga AMS (${numCores} cores)`, v:cPurga, sub:`${purgaTotal}g desperdiçados` }] : []),
+                ...(usaMulticolor ? [{ l:`Purga AMS (${numCores} cores)`, v:cPurga, sub:usaLeva ? `${purgaTotal}g ÷ ${pecasLeva} peças` : `${purgaTotal}g desperdiçados` }] : []),
                 { l: usaSolar ? "Energia ☀️" : "Energia ⚡", v:cEnergia,   sub: usaLeva ? `${horasLeva}h ÷ ${pecasLeva} peças` : `${fmt(kwhEfetivo)}/kWh`, solar:usaSolar },
                 { l:"Depreciação",                            v:cDeprec,     sub: usaLeva ? `${horasLeva}h ÷ ${pecasLeva} peças` : `${horas}h` },
                 { l:"Consumíveis",                            v:cConsumivel, sub: usaLeva ? `rateado ÷ ${pecasLeva}` : "Bico + placa" },
@@ -1099,8 +1400,8 @@ export default function Calc3D() {
                   </div>
                 )}
                 <div style={{ display:"flex", justifyContent:"space-between", padding:"8px 0" }}>
-                  <span style={{ fontSize:13, color:"rgba(242,234,216,0.35)", fontFamily:"'Inter',sans-serif" }}>Margem ({margem}%)</span>
-                  <span style={{ fontSize:13, color:"rgba(242,234,216,0.35)", fontFamily:"'Inter',sans-serif", fontVariantNumeric:"tabular-nums" }}>+ {fmt(total*margem/100)}</span>
+                  <span style={{ fontSize:13, color:"rgba(242,234,216,0.35)", fontFamily:"'Inter',sans-serif" }}>Markup ({fmtN(total > 0 ? (precoVenda/total-1)*100 : 0, 0)}%)</span>
+                  <span style={{ fontSize:13, color:"rgba(242,234,216,0.35)", fontFamily:"'Inter',sans-serif", fontVariantNumeric:"tabular-nums" }}>{fmt(precoVenda-total)}</span>
                 </div>
               </div>
 
@@ -1112,12 +1413,34 @@ export default function Calc3D() {
                 boxShadow:`0 14px 32px rgba(181,107,58,0.28)`,
               }}>
                 <div style={{ fontSize:10, letterSpacing:2.5, color:"rgba(255,255,255,0.65)", fontFamily:"'Jost',sans-serif", textTransform:"uppercase", marginBottom:8, fontWeight:700 }}>
-                  Preço Mínimo de Venda
+                  {precoManual > 0 ? "Seu Preço de Venda" : "Preço Sugerido de Venda"}
                 </div>
                 <div style={{ fontSize:42, fontWeight:700, letterSpacing:-1, color:"#fff", fontFamily:"'Jost',sans-serif", fontVariantNumeric:"tabular-nums" }}>
                   {fmt(precoVenda)}
                 </div>
                 <div style={{ fontSize:12, color:"rgba(255,255,255,0.50)", marginTop:6, fontFamily:"'Inter',sans-serif" }}>por peça · venda unitária</div>
+              </div>
+
+              {/* Alerta de preço */}
+              <div role="status" style={{ marginTop:12, padding:"14px 16px", borderRadius:14, background:`${status.cor}18`, border:`2px solid ${status.cor}` }}>
+                <div style={{ fontSize:13, fontWeight:700, color:status.cor }}>● {status.titulo}</div>
+                <div style={{ fontSize:12, color:PERG, marginTop:6, lineHeight:1.7, fontVariantNumeric:"tabular-nums" }}>
+                  Lucro por hora de máquina: <strong>{fmt(status.lucroHora)}</strong> (piso {fmt(PISO_HORA)})<br />
+                  Não venda abaixo de <strong>{fmt(status.minimo)}</strong>
+                </div>
+              </div>
+
+              {/* Salvar no catálogo */}
+              <div style={{ marginTop:12, display:"flex", gap:8, flexWrap:"wrap" }}>
+                <input
+                  aria-label="Nome da peça" placeholder="Nome da peça" value={nomePeca}
+                  onChange={e => { setNomePeca(e.target.value); setAviso(""); }}
+                  style={{ flex:"1 1 160px", minWidth:0, padding:"11px 14px", borderRadius:12, background:"rgba(242,234,216,0.045)", border:`1px solid ${BORDER}`, color:PERG, fontSize:14, outline:"none" }}
+                />
+                <button type="button" onClick={salvarPeca} style={{ padding:"11px 18px", borderRadius:12, cursor:"pointer", background:COPPER, border:0, color:BG, fontWeight:700, fontSize:13 }}>
+                  {jaExiste ? "Atualizar" : "Salvar"}
+                </button>
+                {aviso && <div role="status" style={{ width:"100%", fontSize:12, color:PERG }}>{aviso}</div>}
               </div>
 
               {/* Composição */}
@@ -1136,7 +1459,7 @@ export default function Calc3D() {
                   { l:`Receita leva (${pecasLeva}x)`, v:fmt(precoVenda*pecasLeva) },
                   { l:`Lucro leva (${pecasLeva}x)`,   v:fmt((precoVenda-total)*pecasLeva) },
                 ] : [
-                  { l:"Por grama",    v:fmt(total/Math.max(gramas,.01)) },
+                  { l:"Por grama",    v:fmt(total/Math.max(gramasPeca,.01)) },
                   { l:"Por hora",     v:fmt(total/Math.max(horas,.01)) },
                   { l:"10 peças/mês", v:fmt(precoVenda*10) },
                   { l:"50 peças/mês", v:fmt(precoVenda*50) },
@@ -1202,7 +1525,7 @@ export default function Calc3D() {
               {[
                 { l:"Custo",       v:fmt(total) },
                 { l:"Varejo (1x)", v:fmt(precoVenda) },
-                { l:"Margem",      v:`${margem}%` },
+                { l:"Markup",      v:`${margem}%` },
               ].map(c => (
                 <div key={c.l} style={{ textAlign:"center" }}>
                   <div style={{ fontSize:10, color:"rgba(242,234,216,0.35)", fontFamily:"'Inter',sans-serif" }}>{c.l}</div>
@@ -1212,13 +1535,20 @@ export default function Calc3D() {
             </div>
           </div>
           <Card title="Simulador de Revenda em Lote" icon="📦" accent={TERRA}>
-            <TabelaRevenda custoBase={total} custoSetup={custoSetup} />
+            <TabelaRevenda custoBase={total} custoSetup={custoSetup} filamento={cFilamento+cPurga} embalagem={cEmb} horas={horasEfetivas} />
+            <InfoBox>Cor do lucro: <span style={{ color:SUCCESS }}>verde</span> ok · <span style={{ color:AMBER }}>amarelo</span> abaixo de {fmt(PISO_HORA)}/h de máquina · <span style={{ color:DANGER }}>vermelho</span> prejuízo.</InfoBox>
           </Card>
         </div>
       )}
 
       {/* ── ABA PERSONALIZADO ─────────────────────────────────── */}
       {aba === "custom" && <AbaPersonalizacao custoBase={total} margemBase={margem} />}
+
+      {/* ── ABA ESCALA ────────────────────────────────────────── */}
+      {aba === "escala" && <AbaEscala />}
+
+      {/* ── ABA CATÁLOGO ──────────────────────────────────────── */}
+      {aba === "catalogo" && <AbaCatalogo itens={catalogo} onAbrir={abrirPeca} onApagar={apagarPeca} />}
     </div>
   );
 }
