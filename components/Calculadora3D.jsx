@@ -318,7 +318,8 @@ function AbaPersonalizacao({ custoBase, margemBase }) {
   const [complexidade, setComplexidade]   = useState(15);
   const [urgencia, setUrgencia]           = useState(false);
   const [percUrgencia, setPercUrgencia]   = useState(30);
-  const [margemCustom, setMargemCustom]   = useState(margemBase + 40);
+  const [margemEditada, setMargemCustom]  = useState(null);
+  const margemCustom = margemEditada ?? margemBase + 40;
   const [nomeCliente, setNomeCliente]     = useState("");
   const [nomeProduto, setNomeProduto]     = useState("");
 
@@ -1510,8 +1511,9 @@ export default function Calc3D() {
       )}
 
       {/* ── ABA REVENDA ───────────────────────────────────────── */}
-      {aba === "revenda" && (
-        <div style={{ maxWidth:860, margin:"0 auto" }}>
+      {/* revenda, personalizado e escala ficam montadas para não perder o que foi digitado */}
+      {(
+        <div style={{ maxWidth:860, margin:"0 auto", display: aba === "revenda" ? "block" : "none" }}>
           <div style={{
             ...CARD_BASE,
             border:`1px solid ${TERRA}20`,
@@ -1542,10 +1544,10 @@ export default function Calc3D() {
       )}
 
       {/* ── ABA PERSONALIZADO ─────────────────────────────────── */}
-      {aba === "custom" && <AbaPersonalizacao custoBase={total} margemBase={margem} />}
+      <div style={{ display: aba === "custom" ? "block" : "none" }}><AbaPersonalizacao custoBase={total} margemBase={margem} /></div>
 
       {/* ── ABA ESCALA ────────────────────────────────────────── */}
-      {aba === "escala" && <AbaEscala />}
+      <div style={{ display: aba === "escala" ? "block" : "none" }}><AbaEscala /></div>
 
       {/* ── ABA CATÁLOGO ──────────────────────────────────────── */}
       {aba === "catalogo" && <AbaCatalogo itens={catalogo} onAbrir={abrirPeca} onApagar={apagarPeca} />}
