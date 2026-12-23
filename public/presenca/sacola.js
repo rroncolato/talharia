@@ -27,8 +27,9 @@ const PROXIMAS = [
   {nome:"Sagrada Família em peça única", texto:"José, Maria e o Menino Jesus no colo.", foto:"proxima-sagrada-familia", w:680, h:750},
   {nome:"Os quatro Evangelistas", texto:"Mateus, Marcos, Lucas e João, cada um com o seu símbolo.", foto:"proxima-evangelistas", w:1400, h:729, largo:true},
   {nome:"Nossa Senhora de Guadalupe"},
-  {nome:"São Bento"},
-  {nome:"Padre Pio"}
+  {nome:"São Bento", texto:"Com a cruz e o báculo.", foto:"proxima-sao-bento", w:900, h:1125},
+  {nome:"Padre Pio", texto:"Com o hábito e a estola.", foto:"proxima-padre-pio", w:900, h:1125},
+  {nome:"Divino Pai Eterno", texto:"O Pai, o Filho e o Espírito Santo com Maria.", foto:"proxima-divino-pai-eterno", w:900, h:1125}
 ];
 const VERSOES = [
   ["bronzebranco","Clássica","linear-gradient(#fff 58%,#A8622B 58%)"],["amarelo","Tribos, amarelo","#EBCF16"],["laranja","Tribos, laranja","#E8641A"],

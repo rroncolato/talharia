@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talharia 3D Studio | A fé que toma forma</title>
+<meta name="description" content="Peças de fé com design contemporâneo, feitas em família, em Goiânia.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/presenca/loja.css">
+<style>
+/* mobile primeiro: o que está fora de @media vale para o celular */
+body{background:var(--perg)}
+.topo{background:rgba(26,30,46,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sec{padding:72px 20px}
+.escuro{background:var(--noite);color:var(--perg)}
+.escuro .lead{color:var(--apoio)}
+.olho{display:block;margin-bottom:12px;color:var(--cobre-txt);font:500 14px var(--jost)}
+.escuro .olho{color:#E0A06A}
+.pill{border-radius:99px}
+
+/* hero rotativo */
+.hero{position:relative;height:calc(100svh - 68px);min-height:560px;max-height:860px;overflow:hidden;background:var(--noite);color:var(--perg)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.slide.on{opacity:1;visibility:visible}
+.slide img{width:100%;height:66%;object-fit:cover;transform:scale(1.02);transition:transform 7s linear}
+.slide.on img{transform:scale(1.12)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#1A1E2E 66%)}
+.txt{position:absolute;z-index:2;left:20px;right:20px;bottom:86px;max-width:640px}
+.txt h1,.txt h2{font-size:clamp(40px,11vw,76px);line-height:1}
+.txt p{margin:14px 0 22px;max-width:40ch;color:#E6E1D4}
+.pontos{position:absolute;z-index:3;left:20px;right:20px;bottom:28px;display:flex;gap:8px}
+.pontos button{flex:1;max-width:96px;height:28px;padding:0;border:0;background:none}
+.pontos i{display:block;height:3px;border-radius:3px;background:rgba(242,234,216,.28);overflow:hidden}
+.pontos i::after{content:"";display:block;height:100%;width:0;background:var(--cobre)}
+.pontos .on i::after{width:100%;transition:width 6s linear}
+
+/* faixa correndo */
+.faixa{overflow:hidden;background:var(--cobre);color:#14172A;padding:12px 0;white-space:nowrap}
+.faixa div{display:inline-flex;gap:36px;padding-right:36px;font:500 17px var(--jost);animation:correr 28s linear infinite}
+@keyframes correr{to{transform:translateX(-100%)}}
+
+/* selo oficial Coleção Original */
+.selo3{width:104px;height:104px;max-width:none;object-fit:contain}
+[data-selo]{flex:none}
+.card .ft img[src*="selo-"]:first-child,.peca-d #d-img[src*="selo-"]{object-fit:contain;padding:18%;background:var(--perg)}
+.card .selo-c{position:absolute;right:8px;bottom:8px;width:54px;height:54px;padding:3px;border-radius:50%;background:#fff;object-fit:contain}
+.card .ft .selo-c{width:54px;height:54px;object-fit:contain}
+
+/* coleções em bento */
+.bento{display:grid;gap:14px;margin-top:32px;grid-auto-rows:300px}
+.bento a{position:relative;overflow:hidden;border-radius:24px;color:#fff;text-decoration:none;background:var(--noite)}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.bento a:hover img{transform:scale(1.06)}
+.bento span{position:absolute;inset:auto 0 0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(12,15,28,.92))}
+.bento b{display:block;font:500 26px/1.1 var(--jost)}
+
+/* catálogo */
+.filtros{display:flex;gap:8px;overflow-x:auto;margin:28px -20px 24px;padding:2px 20px;scrollbar-width:none}
+.filtros button{flex:none;min-height:44px;padding:0 18px;border:1px solid #CFC5AC;border-radius:99px;background:none;font:500 16px var(--jost)}
+.filtros button[aria-pressed=true]{background:var(--noite);border-color:var(--noite);color:var(--perg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{display:flex;flex-direction:column;border-radius:18px;background:#fff;padding:6px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 40px -26px rgba(26,30,46,.55)}
+.card .ft{position:relative;border:0;padding:0;background:none;border-radius:13px;overflow:hidden;aspect-ratio:4/5}
+.card .ft img{width:100%;height:100%;object-fit:cover}
+.card h3{margin:10px 6px 0;font-size:17px;line-height:1.2}
+.card .pr{margin:4px 6px 10px;font:500 16px var(--jost);color:var(--cobre-txt)}
+.card .btn{margin-top:auto;min-height:44px;padding:8px 10px;font-size:15px;border-radius:11px}
+.breve{display:flex;gap:12px;overflow-x:auto;margin:28px -20px 0;padding:0 20px 8px;scroll-snap-type:x mandatory}
+.breve figure{flex:0 0 150px;margin:0;scroll-snap-align:start}
+.breve img{width:150px;height:200px;object-fit:contain;background:#262B40;border-radius:16px}
+.breve figcaption{margin-top:8px;font:400 15px/1.25 var(--jost)}
+
+/* história */
+.linha{margin:36px 0 0;padding:0;list-style:none;border-left:2px solid #D8CDB2}
+.linha li{position:relative;padding:0 0 30px 24px}
+.linha li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--cobre)}
+.linha b{display:block;font:500 21px var(--jost)}
+
+/* instagram: moldura oficial de cada post */
+.posts{display:flex;gap:14px;overflow-x:auto;margin:30px -20px 0;padding:0 20px 8px;scroll-snap-type:x mandatory}
+.posts iframe{flex:0 0 min(326px,86vw);height:500px;border:0;border-radius:18px;background:#fff;scroll-snap-align:start}
+.redes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+.peca-d{margin:auto;width:min(920px,calc(100vw - 24px));height:auto;max-height:92dvh;border-radius:24px;overflow:auto}
+.peca-d .in{display:grid}
+.peca-d img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--perg)}
+.peca-d .tx{padding:24px}
+.peca-d .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--noite);color:var(--perg);font-size:20px}
+
+.card .ft img[src*="/r-"],.breve img[src*="/r-"]{object-fit:contain;background:linear-gradient(170deg,#FDF8F6 45%,#F3DCC0)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.js .rv.vis{opacity:1;transform:none}
+
+@media(min-width:760px){
+  .slide img{height:100%}
+  .sec{padding:104px max(5vw,calc((100vw - 1240px)/2))}
+  .txt,.pontos{left:max(5vw,calc((100vw - 1240px)/2))}
+  .txt{bottom:110px}
+  .slide::after{background:linear-gradient(90deg,rgba(14,17,30,.92) 20%,rgba(14,17,30,.1) 70%)}
+  .bento{grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:280px}
+  .bento a:first-child{grid-row:span 2}
+  .grid{grid-template-columns:repeat(4,1fr);gap:18px}
+  .filtros,.breve,.posts{margin-inline:0;padding-inline:0}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+  .peca-d .in{grid-template-columns:1fr 1fr;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a href="#inicio"><img src="/presenca/marca/talharia-horizontal-branco.svg" alt="Talharia 3D Studio" width="132" height="38"></a>
+  <nav><a href="#colecoes">Coleções</a><a href="#catalogo">Catálogo</a><a href="#historia">História</a><a href="#instagram">Instagram</a></nav>
+  <button class="sacola pill" id="abrir" type="button">Sacola (<span id="conta">0</span>)</button>
+</header>
+<main id="inicio">
+
+<section class="hero" aria-roledescription="carrossel" aria-label="Destaques">
+  <div class="slide on">
+    <img src="/presenca/imagens/lp-abertura.webp" alt="José, Jesus e Maria, miniaturas sentadas em uma prateleira">
+    <div class="txt"><h1>A fé que toma forma.</h1><p>Coleção Presença: miniaturas que sentam ao seu lado e ficam com você.</p><a class="btn cobre pill" href="#catalogo" data-f="Presença">Ver a Presença</a></div>
+  </div>
+  <div class="slide">
+    <img src="/home/img/presepio-croche.webp" alt="Presépio estilo crochê">
+    <div class="txt"><h2>Natal na sua casa.</h2><p>Presépios, árvores com os nomes da família e peças sob encomenda.</p><a class="btn cobre pill" href="#catalogo" data-f="Natal">Ver o Natal</a></div>
+  </div>
+  <div class="slide">
+    <img src="/home/img/ele-vive.webp" alt="Peça Ele Vive, com cruz e manto">
+    <div class="txt"><h2>Uma peça para ficar.</h2><p>Design contemporâneo, feito em família, camada por camada, em Goiânia.</p><a class="btn cobre pill" href="#catalogo" data-f="Todos">Ver o catálogo</a></div>
+  </div>
+  <div class="pontos" id="pontos"></div>
+</section>
+
+<div class="faixa" aria-hidden="true" id="faixa"></div>
+
+<section class="sec" id="colecoes">
+  <h2 class="rv">Coleções</h2>
+  <div class="bento">
+    <a class="rv" href="#catalogo" data-f="Presença"><img src="/presenca/imagens/presenca-familia.webp" alt="" loading="lazy"><span><b>Presença</b>Miniaturas, R$ 16,00</span></a>
+    <a class="rv" href="#catalogo" data-f="Natal"><img src="/home/img/presepio-familia.webp" alt="" loading="lazy"><span><b>Natal</b>Sob encomenda</span></a>
+    <a class="rv" href="#catalogo" data-f="Viva Intensamente"><img src="/presenca/imagens/viva-bronzebranco-1.webp" alt="" loading="lazy"><span><b>Viva Intensamente</b>Dez versões</span></a>
+    <a class="rv" href="#catalogo" data-f="Decoração"><img src="/home/img/ele-vive-detalhe.webp" alt="" loading="lazy"><span><b>Decoração de fé</b>Para a casa</span></a>
+    <a class="rv" href="#catalogo" data-f="Personalizados"><img src="/home/img/arvores.webp" alt="" loading="lazy"><span><b>Personalizados</b>Famílias, grupos e empresas</span></a>
+  </div>
+</section>
+
+<section class="sec" id="catalogo" style="padding-top:0">
+  <h2 class="rv">Catálogo</h2>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por coleção"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="sec escuro">
+  <span class="olho">Em breve</span>
+  <h2>Próximas da Presença</h2>
+  <p class="lead">Estudos digitais. Ainda sem data nem preço.</p>
+  <div class="breve" id="breve" tabindex="0" aria-label="Próximas peças"></div>
+</section>
+
+<section class="sec" id="historia">
+  <div class="duas">
+    <div class="rv">
+      <span class="olho">Nossa história</span>
+      <h2>Feito em família, camada por camada</h2>
+      <p class="lead">A fé de sempre, com o design de hoje.</p>
+      <div style="display:flex;gap:16px;align-items:center;margin-top:28px"><span data-selo></span><p>O selo marca as peças da Coleção Original Talharia.</p></div>
+    </div>
+    <ol class="linha rv">
+      <li><b>O propósito</b>A Talharia nasceu para ensinar nossos filhos, desde cedo, sobre empreendedorismo, trabalho e dedicação.</li>
+      <li><b>A família</b>Empresa de família: cada pedido passa pelas nossas mãos.</li>
+      <li><b>O processo</b>Impressão 3D em PLA, em Goiânia, com energia solar. A textura das camadas faz parte da peça.</li>
+      <li><b>O convite</b>Uma presença para a mesa, a estante, a cabeceira e o presente de quem você ama.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec escuro" id="instagram">
+  <span class="olho">@talhariaoficial</span>
+  <h2>No Instagram</h2>
+  <div class="posts" id="posts"></div>
+  <div class="redes">
+    <a class="btn cobre pill" href="https://instagram.com/talhariaoficial" target="_blank" rel="noopener">Seguir no Instagram</a>
+    <a class="btn cobre pill" href="https://wa.me/5562985338606" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer class="sec escuro" style="padding-block:40px;border-top:1px solid #333A55">
+  <img src="/presenca/marca/talharia-horizontal-branco.svg" alt="Talharia 3D Studio" width="150" height="43">
+  <p style="margin-top:12px">Goiânia, Goiás · <a href="https://wa.me/5562985338606">WhatsApp (62) 98533-8606</a> · <a href="https://instagram.com/talhariaoficial">@talhariaoficial</a></p>
+</footer>
+
+<dialog class="peca-d" id="det" aria-labelledby="d-nome">
+  <button class="x" type="button" id="d-x" aria-label="Fechar">×</button>
+  <div class="in"><img id="d-img" src="data:," alt="">
+    <div class="tx"><span class="olho" id="d-col"></span><h2 id="d-nome"></h2><p class="lead" id="d-txt"></p>
+      <div style="display:flex;align-items:center;gap:16px;margin:20px 0"><span class="preco" id="d-pr"></span><span id="d-selo" data-selo></span></div>
+      <button class="btn wide pill" id="d-acao" type="button"></button></div></div>
+</dialog>
+
+<script src="/presenca/sacola.js"></script>
+<script>
+document.documentElement.classList.add("js");
+const $ = id => document.getElementById(id);
+const L = "/presenca/imagens/";
+
+/* ═══ EDITE AQUI ═══  id = entra na sacola · ex = leva o selo Coleção Original */
+const P = [
+  {c:"Presença",n:"Jesus",f:L+"presenca-jesus.webp",id:"p-jesus",t:"Uma presença serena para acompanhar o seu dia. Cerca de 4 cm."},
+  {c:"Presença",n:"Maria",f:L+"presenca-maria.webp",id:"p-maria",t:"Mãos em oração, perto de quem trabalha e de quem descansa. Cerca de 4 cm."},
+  {c:"Presença",n:"José",f:L+"presenca-jose.webp",id:"p-jose",t:"O silêncio de quem cuida da casa. Cerca de 4 cm."},
+  {c:"Viva Intensamente",n:"Viva Intensamente",f:L+"viva-bronzebranco-1.webp",id:"v-bronzebranco",ex:1,t:"Clássica: branca com base bronze. 14,5 cm de altura."},
+  {c:"Viva Intensamente",n:"Viva Intensamente, azul",f:L+"viva-azul-1.webp",id:"v-azul",ex:1,t:"Coleção Tribos: uma cor para cada pessoa da equipe."},
+  {c:"Viva Intensamente",n:"Viva Intensamente, vermelha",f:L+"viva-vermelho-1.webp",id:"v-vermelho",ex:1,t:"Coleção Tribos: uma cor para cada pessoa da equipe."},
+  {c:"Coleção Original",n:"Santa Cecília",f:"/home/img/r-santa-cecilia.webp",ex:1,br:1,t:"Padroeira dos músicos. Estudo digital, ainda sem data nem preço."},
+  {c:"Coleção Original",n:"Os quatro Evangelistas",f:"/home/img/r-quatro-evangelistas.webp",ex:1,br:1,t:"Mateus, Marcos, Lucas e João, cada um com o seu símbolo. Estudo digital, ainda sem data nem preço."},
+  {c:"Coleção Original",n:"Divino Pai Eterno",f:"/home/img/r-divino-pai-eterno.webp",ex:1,br:1,t:"O Pai, o Filho e o Espírito Santo com Maria. Estudo digital, ainda sem data nem preço."},
+  {c:"Coleção Original",n:"São Bento",f:"/home/img/r-sao-bento.webp",ex:1,br:1,t:"Com a cruz e o báculo. Estudo digital, ainda sem data nem preço."},
+  {c:"Coleção Original",n:"Padre Pio",f:"/home/img/r-padre-pio.webp",ex:1,br:1,t:"Com o hábito e a estola. Estudo digital, ainda sem data nem preço."},
+  {c:"Natal",n:"Presépio Minha Família Vossa É",f:"/home/img/presepio-familia.webp",t:"A Sagrada Família em uma peça que celebra a casa como lugar de fé, encontro e memória."},
+  {c:"Natal",n:"Presépio estilo crochê",f:"/home/img/presepio-croche.webp",t:"Uma cena do nascimento de Jesus com textura acolhedora."},
+  {c:"Natal",n:"Feliz Natal",f:"/home/img/feliz-natal.webp",t:"Uma mensagem que entra na casa e anuncia a temporada."},
+  {c:"Personalizados",n:"Árvores com nomes",f:"/home/img/arvores.webp",t:"Peças com nomes para presentear e guardar cada Natal com carinho."},
+  {c:"Decoração",n:"Ele Vive",f:"/home/img/ele-vive.webp",t:"Cruz, manto e a certeza da Páscoa em uma peça de mesa."},
+  {c:"Decoração",n:"Placa Viva Intensamente",f:"/home/img/placa-viva.webp",t:"A frase em relevo, para a estante ou a mesa."}
+];
+const POSTS = ["p/DhIGAngkyGM","p/DhICqqrjxsn","p/Dgvdg6CDt8V","reel/De-Eh4TBwlf","reel/Dezj7ICpp8u","p/DdRf59eBa0U"];
+
+/* selo oficial: arquivo original em CLIENTES/TALHARIA/selo-exclusivo-preto.png */
+const selo = `<img class="selo3" src="/home/img/selo-preto.webp" alt="Selo Coleção Original Talharia">`;
+document.querySelectorAll("[data-selo]").forEach(e => e.innerHTML = selo);
+
+/* faixa: duas cópias para a volta não ter emenda */
+$("faixa").innerHTML = "<div><span>Feito em família</span><span>Feito em Goiânia</span><span>Camada por camada</span><span>Energia solar</span><span>A fé que toma forma</span></div>".repeat(2);
+
+/* catálogo */
+let filtro = "Todos";
+const preco = p => p.id ? Loja.brl(p.id[0]==="p" ? Loja.PRESENCA : 45) : p.br ? "Em breve" : "Sob consulta";
+const agir = p => p.id ? Loja.por([p.id]) : Loja.zap(p.br ? `Olá! Vim pelo site da Talharia. Quero ser avisado quando chegar: ${p.n}.` : `Olá! Vim pelo site da Talharia e quero saber sobre: ${p.n}.`);
+function listar(){
+  $("grid").innerHTML = P.map((p,i) => filtro !== "Todos" && p.c !== filtro ? "" : `<article class="card">
+    <button class="ft" type="button" data-ver="${i}" aria-label="Ver ${p.n}"><img src="${p.f}" alt="${p.n}" loading="lazy">${p.ex ? '<img class="selo-c" src="/home/img/selo-preto.webp" alt="Coleção Original">' : ""}</button>
+    <h3>${p.n}</h3><p class="pr">${preco(p)}</p><button class="btn" type="button" data-add="${i}">${p.id ? "Adicionar" : p.br ? "Me avise" : "Orçar"}</button></article>`).join("");
+  [...$("filtros").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === filtro));
+}
+$("filtros").innerHTML = ["Todos",...new Set(P.map(p=>p.c))].map(c=>`<button type="button">${c}</button>`).join("");
+$("filtros").onclick = e => { const b = e.target.closest("button"); if (b) { filtro = b.textContent; listar(); } };
+document.querySelectorAll("[data-f]").forEach(a => a.addEventListener("click", () => { filtro = a.dataset.f; listar(); }));
+$("grid").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.add) return agir(P[b.dataset.add]);
+  const p = P[b.dataset.ver];
+  $("d-img").src = p.f; $("d-img").alt = p.n; $("d-col").textContent = p.c; $("d-nome").textContent = p.n;
+  $("d-txt").textContent = p.t; $("d-pr").textContent = preco(p); $("d-selo").hidden = !p.ex;
+  $("d-acao").textContent = p.id ? "Adicionar à sacola" : p.br ? "Me avise pelo WhatsApp" : "Pedir orçamento no WhatsApp";
+  $("d-acao").onclick = () => { $("det").close(); agir(p); };
+  $("det").showModal();
+};
+$("d-x").onclick = () => $("det").close();
+$("det").onclick = e => { if (e.target === $("det")) $("det").close(); };
+listar();
+
+$("breve").innerHTML = Loja.PROXIMAS.filter(p => p.foto && !p.largo && !P.some(x => x.n === p.nome)).map(p => `<figure><img src="/home/img/r-${p.foto.replace("proxima-","")}.webp" alt="${p.nome}" loading="lazy"><figcaption>${p.nome}</figcaption></figure>`).join("");
+
+/* banner rotativo */
+const slides = [...document.querySelectorAll(".slide")];
+let atual = 0, timer;
+$("pontos").innerHTML = slides.map((_,i)=>`<button type="button" aria-label="Destaque ${i+1}"><i></i></button>`).join("");
+function ir(n){
+  atual = (n + slides.length) % slides.length;
+  slides.forEach((s,i) => { s.classList.toggle("on", i===atual); s.inert = i!==atual; });
+  [...$("pontos").children].forEach((b,i) => { b.classList.remove("on"); if (i===atual) { void b.offsetWidth; b.classList.add("on"); } });
+  clearTimeout(timer);
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) timer = setTimeout(() => ir(atual+1), 6000);
+}
+$("pontos").onclick = e => { const b = e.target.closest("button"); if (b) ir([...$("pontos").children].indexOf(b)); };
+let x0 = null; const hero = document.querySelector(".hero");
+hero.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+hero.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) ir(atual + (d < 0 ? 1 : -1)); }, {passive:true});
+ir(0);
+
+/* entrada suave e posts carregados só quando chegam perto */
+const ver = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); ver.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(e => ver.observe(e));
+$("posts").innerHTML = POSTS.map(p => `<iframe src="https://www.instagram.com/${p}/embed/" title="Publicação da Talharia no Instagram" loading="lazy"></iframe>`).join("");
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
