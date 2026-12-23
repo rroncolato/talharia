@@ -23,13 +23,13 @@ const PROXIMAS = [
   {nome:"Santa Rita de Cássia", texto:"Com a cruz e a rosa.", foto:"proxima-santa-rita-de-cassia", w:495, h:900},
   {nome:"São Jorge", texto:"O santo guerreiro e o dragão.", foto:"proxima-sao-jorge", w:680, h:898},
   {nome:"São Carlo Acutis", texto:"O jovem que levou a fé para a internet.", foto:"proxima-sao-carlo-acutis", w:349, h:900},
-  {nome:"Santa Cecília", texto:"Padroeira dos músicos.", foto:"proxima-cecilia", w:900, h:900},
+  {nome:"Santa Cecília", ex:1, texto:"Padroeira dos músicos.", foto:"proxima-cecilia", w:900, h:900},
   {nome:"Sagrada Família em peça única", texto:"José, Maria e o Menino Jesus no colo.", foto:"proxima-sagrada-familia", w:680, h:750},
-  {nome:"Os quatro Evangelistas", texto:"Mateus, Marcos, Lucas e João, cada um com o seu símbolo.", foto:"proxima-evangelistas", w:1400, h:729, largo:true},
+  {nome:"Os quatro Evangelistas", ex:1, texto:"Mateus, Marcos, Lucas e João, cada um com o seu símbolo.", foto:"proxima-evangelistas", w:1400, h:729, largo:true},
   {nome:"Nossa Senhora de Guadalupe"},
-  {nome:"São Bento", texto:"Com a cruz e o báculo.", foto:"proxima-sao-bento", w:900, h:1125},
-  {nome:"Padre Pio", texto:"Com o hábito e a estola.", foto:"proxima-padre-pio", w:900, h:1125},
-  {nome:"Divino Pai Eterno", texto:"O Pai, o Filho e o Espírito Santo com Maria.", foto:"proxima-divino-pai-eterno", w:900, h:1125}
+  {nome:"São Bento", ex:1, texto:"Com a cruz e o báculo.", foto:"proxima-sao-bento", w:900, h:1125},
+  {nome:"Padre Pio", ex:1, texto:"Com o hábito e a estola.", foto:"proxima-padre-pio", w:900, h:1125},
+  {nome:"Divino Pai Eterno", ex:1, texto:"O Pai, o Filho e o Espírito Santo com Maria.", foto:"proxima-divino-pai-eterno", w:900, h:1125}
 ];
 const VERSOES = [
   ["bronzebranco","Clássica","linear-gradient(#fff 58%,#A8622B 58%)"],["amarelo","Tribos, amarelo","#EBCF16"],["laranja","Tribos, laranja","#E8641A"],
