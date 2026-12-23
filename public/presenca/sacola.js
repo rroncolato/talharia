@@ -9,7 +9,8 @@ const VIVA = 45;
 const MINIS = [
   {id:"jesus", nome:"Jesus", texto:"Uma presença serena para acompanhar o seu dia.", alt:"Miniatura de Jesus sentado em um banquinho de madeira"},
   {id:"maria", nome:"Maria", texto:"Mãos em oração, perto de quem trabalha e de quem descansa.", alt:"Miniatura de Maria sentada em um banquinho de madeira"},
-  {id:"jose",  nome:"José",  texto:"O silêncio de quem cuida da casa.", alt:"Miniatura de José sentado em um banquinho de madeira"}
+  {id:"jose",  nome:"José",  texto:"O silêncio de quem cuida da casa.", alt:"Miniatura de José sentado em um banquinho de madeira"},
+  {id:"sao-bento", nome:"São Bento", ex:1, texto:"Com a cruz e o báculo.", alt:"Miniatura de São Bento sentado em um banquinho de madeira"}
 ];
 /* Os três da Sagrada Família: é o que o botão "Levar os três" coloca na sacola */
 const TRIO = ["p-jesus","p-maria","p-jose"];
@@ -27,7 +28,6 @@ const PROXIMAS = [
   {nome:"Sagrada Família em peça única", texto:"José, Maria e o Menino Jesus no colo.", foto:"proxima-sagrada-familia", w:680, h:750},
   {nome:"Os quatro Evangelistas", ex:1, texto:"Mateus, Marcos, Lucas e João, cada um com o seu símbolo.", foto:"proxima-evangelistas", w:1400, h:729, largo:true},
   {nome:"Nossa Senhora de Guadalupe"},
-  {nome:"São Bento", ex:1, real:1, texto:"Com a cruz e o báculo.", foto:"proxima-sao-bento", w:900, h:1125},
   {nome:"Padre Pio", ex:1, texto:"Com o hábito e a estola.", foto:"proxima-padre-pio", w:900, h:1125},
   {nome:"Divino Pai Eterno", ex:1, texto:"O Pai, o Filho e o Espírito Santo com Maria.", foto:"proxima-divino-pai-eterno", w:900, h:1125}
 ];

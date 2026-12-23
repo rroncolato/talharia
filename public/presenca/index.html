@@ -51,7 +51,8 @@ html{scroll-padding-top:104px}
 .dia{background:linear-gradient(180deg,#F2EAD8,#FFF 60%);border-radius:44px 44px 0 0;margin-top:-44px;position:relative}
 .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:40px}
 .cab p{font:400 21px var(--jost);color:var(--soft)}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:1100px){.grade{grid-template-columns:1fr 1fr}}
 .card{display:flex;flex-direction:column;background:#fff;border-radius:30px;padding:10px;box-shadow:0 0 0 1px #E9E1CF,0 24px 50px -34px rgba(26,30,46,.5);transition:transform .35s,box-shadow .35s}
 .card .vista{overflow:hidden;border-radius:22px}
 .card img{width:100%;aspect-ratio:4/4.6;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -176,7 +177,8 @@ footer{background:#0B1236}
 /* movimento ligado à rolagem, só onde o navegador sabe fazer */
 /* selo das peças exclusivas */
 .prox .estudo{position:relative}
-.prox .estudo u.selo-c{position:absolute;top:10px;right:10px;z-index:2;width:58px;height:58px;border-radius:50%;background:#fff url(/presenca/marca/selo-original.webp) center/92% no-repeat;text-decoration:none;box-shadow:0 6px 16px -8px rgba(26,30,46,.6)}
+.grade .vista{position:relative}
+.grade .vista u.selo-c,.prox .estudo u.selo-c{position:absolute;top:10px;right:10px;z-index:2;width:58px;height:58px;border-radius:50%;background:#fff url(/presenca/marca/selo-original.webp) center/92% no-repeat;text-decoration:none;box-shadow:0 6px 16px -8px rgba(26,30,46,.6)}
 /* barra fixa só aparece depois que os botões do topo saem da tela */
 .barra{transition:transform .25s,visibility .25s}
 .barra.fora{transform:translateY(110%);visibility:hidden}
@@ -306,7 +308,7 @@ const TEXTO = {
   jose:"O homem do silêncio e do trabalho bem feito."
 };
 document.getElementById("grade").innerHTML = MINIS.map(m => `<article class="card">
-  <div class="vista"><img src="/presenca/imagens/presenca-${m.id}.webp" alt="${m.alt}" width="900" height="1125" loading="lazy"></div>
+  <div class="vista">${m.ex ? '<u class="selo-c" role="img" aria-label="Selo Coleção Original Talharia"></u>' : ""}<img src="/presenca/imagens/presenca-${m.id}.webp" alt="${m.alt}" width="900" height="1125" loading="lazy"></div>
   <div><div class="lin"><h3>${m.nome}</h3><span class="preco">${brl(PRESENCA)}</span></div>
   <p>${TEXTO[m.id] || m.texto}</p><button class="btn wide" type="button" data-add="p-${m.id}">Levar ${m.nome}</button></div></article>`).join("");
 document.addEventListener("click", e => {
