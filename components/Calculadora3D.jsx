@@ -173,7 +173,7 @@ function TabBtn({ active, onClick, children, color }) {
     <button
       onClick={onClick}
       style={{
-        flex:1, padding:"11px 8px",
+        flex:"1 1 96px", padding:"11px 8px",
         border: active ? `1px solid ${c}30` : "1px solid transparent",
         cursor:"pointer", borderRadius:12,
         background: active ? `linear-gradient(135deg, ${c}22, ${c}0E)` : "transparent",
@@ -777,6 +777,97 @@ function AbaEscala() {
   );
 }
 
+/* ── ABA ORÇAMENTO RÁPIDO ─────────────────────────────────────── */
+/* Faixas estimadas por tamanho — ajustar com pesos e tempos reais do Catálogo */
+const TAMANHOS = [
+  { id:"chaveiro", nome:"Chaveiro", cm:"~5 cm",  g:15,  h:1, min:18,  max:25  },
+  { id:"p",        nome:"P",        cm:"~8 cm",  g:35,  h:2, min:35,  max:45  },
+  { id:"m",        nome:"M",        cm:"~12 cm", g:80,  h:4, min:67,  max:90  },
+  { id:"g",        nome:"G",        cm:"~18 cm", g:180, h:9, min:150, max:195 },
+];
+const ADIC_CORES = 1.2;   // várias cores: +20% de preço, material e tempo
+const TAXA_ARTE  = 30;    // nome ou logo, cobrado uma vez
+const HORA_MODEL = 80;    // criação do zero, por hora
+
+function OrcamentoRapido({ precoKg }) {
+  const [tam, setTam]       = useState("p");
+  const [qtd, setQtd]       = useState(1);
+  const [cores, setCores]   = useState(false);
+  const [perso, setPerso]   = useState("nenhuma");
+  const [hModel, setHModel] = useState(2);
+  const [aviso, setAviso]   = useState("");
+
+  const t        = TAMANHOS.find(x => x.id === tam);
+  const fator    = cores ? ADIC_CORES : 1;
+  const n        = Math.max(1, Math.floor(qtd) || 1);
+  const desc     = n >= 50 ? 0.2 : n >= 10 ? 0.1 : 0;
+  const piso     = (PISO_HORA * t.h + t.g * 1.1 / 1000 * precoKg) * fator;   // nunca abaixo disso
+  const min      = Math.ceil(Math.max(t.min * fator * (1 - desc), piso));
+  const max      = Math.ceil(Math.max(t.max * fator * (1 - desc), min));
+  const extra    = perso === "arte" ? TAXA_ARTE : perso === "zero" ? hModel * HORA_MODEL : 0;
+  const totalMin = min * n + extra;
+  const totalMax = max * n + extra;
+
+  const texto = [
+    "Orçamento Talharia (estimativa)",
+    `${n}x peça ${t.id === "chaveiro" ? "tipo chaveiro" : "tamanho " + t.nome} (${t.cm}), ${cores ? "várias cores" : "uma cor"}`,
+    `Por peça: de ${fmt(min)} a ${fmt(max)}`,
+    ...(extra > 0 ? [`${perso === "arte" ? "Arte com nome/logo" : "Criação da peça"}: ${fmt(extra)} (uma vez)`] : []),
+    `Total: de ${fmt(totalMin)} a ${fmt(totalMax)}`,
+    "Valor final confirmado depois de preparar o arquivo.",
+  ].join("\n");
+
+  const copiar = () => {
+    if (!navigator.clipboard) { setAviso("Este navegador não deixa copiar."); return; }
+    navigator.clipboard.writeText(texto).then(() => setAviso("Copiado. Cole no WhatsApp."), () => setAviso("Não consegui copiar."));
+  };
+
+  const opcao = (ativo) => ({
+    flex:"1 1 110px", padding:"12px 10px", borderRadius:12, cursor:"pointer",
+    fontFamily:"'Inter',sans-serif", fontSize:14, fontWeight:600, lineHeight:1.4,
+    background: ativo ? `${COPPER}22` : "transparent",
+    border: `1px solid ${ativo ? COPPER : BORDER}`,
+    color: ativo ? COPPER : "rgba(242,234,216,0.60)",
+  });
+  const grupo = (titulo, itens, atual, escolher) => (
+    <div style={{ marginBottom:16 }}>
+      <div style={{ fontSize:12, color:"rgba(242,234,216,0.50)", marginBottom:8 }}>{titulo}</div>
+      <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
+        {itens.map(([id, rotulo, sub]) => (
+          <button type="button" key={String(id)} aria-pressed={atual === id} onClick={() => { escolher(id); setAviso(""); }} style={opcao(atual === id)}>
+            {rotulo}{sub && <div style={{ fontSize:11, fontWeight:400, opacity:0.7 }}>{sub}</div>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <div style={{ maxWidth:560, margin:"0 auto" }}>
+      <Card title="Orçamento Rápido" icon="💬" accent={COPPER}>
+        {grupo("Tamanho", TAMANHOS.map(x => [x.id, x.nome, x.cm]), tam, setTam)}
+        {grupo("Cores", [[false, "Uma cor"], [true, "Várias cores"]], cores, setCores)}
+        {grupo("Personalização", [["nenhuma", "Nenhuma"], ["arte", "Nome ou logo"], ["zero", "Criar do zero"]], perso, setPerso)}
+        {perso === "zero" && <Field label="Horas de modelagem" value={hModel} onChange={setHModel} unit="h" step={0.5} />}
+        <Field label="Quantidade" value={qtd} onChange={setQtd} unit="un" min={1} />
+
+        <div aria-live="polite" style={{ textAlign:"center", padding:"20px 16px", borderRadius:16, background:`linear-gradient(135deg, ${TERRA_D}, ${COPPER}, ${COPPER_L})` }}>
+          <div style={{ fontSize:11, letterSpacing:2, textTransform:"uppercase", color:"rgba(255,255,255,0.75)", fontWeight:700 }}>Por peça, entre</div>
+          <div style={{ fontFamily:"'Jost',sans-serif", fontSize:30, fontWeight:700, color:"#fff", marginTop:4 }}>{fmt(min)} e {fmt(max)}</div>
+          {(n > 1 || extra > 0) && <div style={{ fontSize:14, color:"#fff", marginTop:8 }}>Total: {fmt(totalMin)} a {fmt(totalMax)}</div>}
+          {extra > 0 && <div style={{ fontSize:12, color:"rgba(255,255,255,0.75)", marginTop:2 }}>inclui {fmt(extra)} de {perso === "arte" ? "arte" : "modelagem"}</div>}
+        </div>
+
+        <button type="button" onClick={copiar} style={{ width:"100%", marginTop:12, padding:"14px", borderRadius:12, cursor:"pointer", background:COPPER, border:0, color:BG, fontWeight:700, fontSize:14 }}>
+          Copiar para o WhatsApp
+        </button>
+        {aviso && <div role="status" style={{ fontSize:12, color:PERG, marginTop:8 }}>{aviso}</div>}
+        <InfoBox>É uma estimativa. Confirme o preço depois de fatiar a peça e salve no Catálogo.</InfoBox>
+      </Card>
+    </div>
+  );
+}
+
 /* ── ABA CATÁLOGO ─────────────────────────────────────────────── */
 const CHAVE = "talharia.catalogo.v1";
 
@@ -1002,11 +1093,12 @@ export default function Calc3D() {
       {/* Abas */}
       <div style={{
         maxWidth:860, margin:"0 auto 20px",
-        display:"flex",
+        display:"flex", flexWrap:"wrap",
         ...CARD_BASE,
         padding:5, gap:4,
       }}>
         <TabBtn active={aba==="custo"}   onClick={() => setAba("custo")}   color={COPPER}>⚙️ Custo</TabBtn>
+        <TabBtn active={aba==="rapido"}  onClick={() => setAba("rapido")}  color={COPPER}>💬 Rápido</TabBtn>
         <TabBtn active={aba==="revenda"} onClick={() => setAba("revenda")} color={TERRA}>📦 Revenda</TabBtn>
         <TabBtn active={aba==="custom"}  onClick={() => setAba("custom")}  color={COPPER_L}>💎 Personalizado</TabBtn>
         <TabBtn active={aba==="escala"}  onClick={() => setAba("escala")}  color={ESCALA}>📐 Escala</TabBtn>
@@ -1548,6 +1640,8 @@ export default function Calc3D() {
 
       {/* ── ABA ESCALA ────────────────────────────────────────── */}
       <div style={{ display: aba === "escala" ? "block" : "none" }}><AbaEscala /></div>
+
+      <div style={{ display: aba === "rapido" ? "block" : "none" }}><OrcamentoRapido precoKg={precoKg} /></div>
 
       {/* ── ABA CATÁLOGO ──────────────────────────────────────── */}
       {aba === "catalogo" && <AbaCatalogo itens={catalogo} onAbrir={abrirPeca} onApagar={apagarPeca} />}
