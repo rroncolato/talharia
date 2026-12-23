@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    // landing estática da Coleção Presença em public/presenca
+    return [{ source: "/presenca", destination: "/presenca/index.html" }];
+  },
 };
 
 export default nextConfig;

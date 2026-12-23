@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coleção Presença | Talharia</title>
+<meta name="description" content="Miniaturas de Jesus, Maria e José para a mesa, a cabeceira e a estante. R$ 16,00 cada. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#0B1236">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coleção Presença, da Talharia">
+<meta property="og:description" content="Jesus, Maria e José em miniatura, para ficar perto de você.">
+<meta property="og:image" content="https://www.talharia.com.br/presenca/imagens/compartilhar.jpg">
+<link rel="icon" href="/presenca/marca/talharia-simbolo-bronze.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/presenca/loja.css">
+<style>
+:root{--ceu:#0B1236;--real:#1D3F9A;--ouro:#F0B45F;--claro:#D3D8EA}
+body{background:var(--ceu)}
+html{scroll-padding-top:104px}
+.btn{border-radius:99px;min-height:56px;padding:14px 30px;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.cobre{background:linear-gradient(100deg,#F6C987,#DE9450);color:#14172A;box-shadow:0 10px 34px -10px rgba(240,170,90,.65)}
+.btn.cobre:hover{background:linear-gradient(100deg,#FAD69E,#E8A262);transform:translateY(-2px)}
+.btn.vidro{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.btn.vidro:hover{background:rgba(255,255,255,.17)}
+
+/* menu flutuante */
+.topo{top:14px;width:min(1080px,calc(100% - 28px));height:64px;margin:14px auto -78px;padding:0 10px 0 24px;border-radius:99px;background:rgba(15,23,64,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 14px 40px -18px rgba(4,8,30,.8)}
+.topo .sacola{border:0;border-radius:99px;background:var(--perg);color:var(--ink);padding:0 20px}
+.topo .sacola:hover{background:#fff}
+
+/* abertura */
+.hero{position:relative;isolation:isolate;overflow:clip;color:#fff;display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(28px,5vw,72px);align-items:center;min-height:min(100svh,860px);padding:112px max(5vw,20px,calc((100vw - 1240px)/2)) 72px;background:linear-gradient(180deg,#0B1236 0%,#132A70 100%)}
+.luz{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+.luz i{position:absolute;border-radius:50%;width:70vmax;height:70vmax;animation:vagar 22s ease-in-out infinite alternate}
+.luz i:nth-child(1){right:-14vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(240,164,84,.78),rgba(214,120,70,.3) 50%,transparent)}
+.luz i:nth-child(2){left:-28vmax;top:-34vmax;background:radial-gradient(closest-side,rgba(62,110,235,.62),transparent);animation-duration:28s}
+.luz i:nth-child(3){left:18vmax;bottom:-50vmax;background:radial-gradient(closest-side,rgba(120,150,250,.4),transparent);animation-duration:34s}
+@keyframes vagar{to{transform:translate(-6vmax,-5vmax) scale(1.12)}}
+.selo{width:min(330px,72%);filter:drop-shadow(0 18px 30px rgba(3,7,30,.5))}
+.hero h1{font-size:clamp(36px,4.5vw,60px);line-height:1.05;margin-top:28px}
+.hero .lead{color:#E3E7F5;font-size:19px;margin:18px 0 28px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero .como{margin-top:18px;color:#E3E7F5;font-size:15px}
+.quadro{position:relative;border-radius:36px;padding:2px;background:linear-gradient(140deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 40%,#F0B45F);box-shadow:0 50px 90px -40px rgba(3,7,30,.9);transform:perspective(1100px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .35s ease-out}
+.quadro img{width:100%;aspect-ratio:1;max-height:640px;object-fit:cover;border-radius:34px}
+
+/* peças */
+.dia{background:linear-gradient(180deg,#F2EAD8,#FFF 60%);border-radius:44px 44px 0 0;margin-top:-44px;position:relative}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:40px}
+.cab p{font:400 21px var(--jost);color:var(--soft)}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:30px;padding:10px;box-shadow:0 0 0 1px #E9E1CF,0 24px 50px -34px rgba(26,30,46,.5);transition:transform .35s,box-shadow .35s}
+.card .vista{overflow:hidden;border-radius:22px}
+.card img{width:100%;aspect-ratio:4/4.6;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card>div:last-child{padding:20px 14px 12px;display:flex;flex-direction:column;flex:1}
+.card .lin{display:flex;justify-content:space-between;align-items:baseline}
+.card h3{font-size:30px}
+.card p{color:var(--soft);margin:8px 0 20px;flex:1}
+@media(hover:hover){.card:hover{transform:translateY(-6px);box-shadow:0 0 0 1px #E3C79C,0 36px 60px -34px rgba(26,30,46,.6)}.card:hover img{transform:scale(1.05)}}
+.kit{margin-top:22px;position:relative;isolation:isolate;overflow:hidden;border-radius:34px;color:#fff;background:radial-gradient(90% 160% at 100% 100%,#E29A56 0%,rgba(190,110,80,.55) 34%,transparent 66%),linear-gradient(110deg,#0F1A4C,#21469F);display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:center;padding:clamp(26px,4vw,48px)}
+.kit h3{font-size:clamp(28px,3.4vw,42px)}
+.kit p{margin-top:8px;color:#E3E7F5;font-size:18px}
+.kit .btn{background:#fff;color:var(--ink)}
+.kit .btn:hover{background:var(--perg)}
+
+/* próximas */
+.prox{margin-top:clamp(52px,7vw,84px)}
+.prox h3{font-size:clamp(28px,3.4vw,40px)}
+.prox>p{margin:10px 0 26px;color:var(--soft);font-size:18px}
+.prox .estudo{display:grid;align-items:stretch;grid-template-rows:300px 1fr;gap:0;padding:0 0 22px;border-radius:30px;overflow:hidden;background:linear-gradient(170deg,#FDF8F6 40%,#F8DFC4 80%,#EDBE93);font-size:26px}
+
+.estudo img{width:100%;height:300px;object-fit:contain;padding:18px 18px 0;mix-blend-mode:multiply}
+.prox .largo{grid-column:1/-1;grid-template:none/1.9fr 1fr;padding:0;background:linear-gradient(110deg,#FDF8F6 45%,#F8DFC4 80%,#EDBE93)}
+.prox .largo b{justify-content:center}
+.estudo b{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 22px 0;font-weight:500}
+.estudo small{display:block;margin-top:6px;font:400 16px/1.45 var(--inter);color:#4A3A3A}
+.prox .estudo i{padding:13px 24px;border-radius:99px;background:var(--noite);color:var(--perg);font:500 17px/1.2 var(--jost)}
+.prox .altar{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,4vw,56px);width:100%;margin-top:12px;padding:clamp(20px,3vw,40px);border-radius:34px;color:#fff;background:radial-gradient(80% 130% at 0 100%,rgba(240,164,84,.75),transparent 70%),linear-gradient(110deg,#21469F,#0F1A4C)}
+.altar img{width:100%}
+.altar b{display:block;font:500 clamp(28px,3.4vw,42px)/1.08 var(--jost)}
+.altar small{display:block;margin:12px 0 22px;font:400 18px/1.5 var(--inter);color:#E3E7F5}
+.altar i{display:inline-block;padding:15px 28px;border-radius:99px;background:#fff;color:var(--ink);font:500 17px/1.2 var(--jost)}
+.prox .nota{margin-top:16px;font-size:14px}
+.prox div{display:flex;flex-wrap:wrap;gap:12px}
+.prox div button{flex:1 1 270px}
+.prox .fotos{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+.prox button{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:76px;padding:14px 24px;border:0;border-radius:24px;background:linear-gradient(120deg,#F7F0E1,#F5DDBD);text-align:left;font:500 20px/1.2 var(--jost);transition:transform .2s,box-shadow .2s}
+.prox button:hover{transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(26,30,46,.6)}
+.prox span{flex:none;font:500 15px var(--inter);color:#77431A;text-decoration:underline;text-underline-offset:3px}
+
+/* frase que acende */
+.frase{background:linear-gradient(180deg,#FFF,#F2EAD8 38%,#EDC595 72%,#D98F55);text-align:center;padding-block:clamp(90px,15vw,200px)}
+.frase p{font:500 clamp(36px,6.4vw,84px)/1.08 var(--jost);max-width:15ch;margin:auto;text-wrap:balance}
+
+/* lugares */
+.casa{color:#fff;background:linear-gradient(180deg,#D98F55 0,#8D5A72 12%,#26397F 34%,#0B1236 75%)}
+.casa .lead{color:#fff}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,300px));gap:16px;margin-top:40px}
+.bento figure{margin:0;position:relative;overflow:hidden;border-radius:28px}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.bento figure:hover img{transform:scale(1.04)}
+.bento figure:nth-child(1){grid-area:1/1/3/3}
+.bento figure:nth-child(2){grid-area:1/3/2/5}
+.bento figure:nth-child(2) img{object-position:50% 82%}
+.bento figcaption{position:absolute;left:14px;bottom:14px;margin:0;padding:8px 18px;border-radius:99px;background:rgba(11,18,54,.82);color:#fff;font:500 17px var(--jost)}
+
+/* passos e presente */
+.passos{color:#fff;padding-top:0}
+.passos ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
+.passos li{counter-increment:p;padding:28px;border-radius:28px;background:linear-gradient(150deg,rgba(90,125,230,.34),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);color:var(--claro)}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(130deg,#F6C987,#DE9450);color:#14172A;font:600 20px var(--jost)}
+.passos b{display:block;font:500 25px/1.2 var(--jost);color:#fff;margin:20px 0 6px}
+.claro{background:var(--perg);border-radius:44px 44px 0 0}
+.pres ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.pres li{color:var(--soft)}
+.pres b{display:block;font:500 24px/1.2 var(--jost);color:var(--ink);margin-bottom:6px}
+.fato{margin-top:clamp(56px,7vw,88px);padding:clamp(26px,4vw,44px);border-radius:32px;background:#fff;display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:28px;align-items:start}
+.fato h3{font-size:30px}
+.fato b{display:block;font:500 30px/1.1 var(--jost);margin-bottom:6px}
+.fato p{color:var(--soft)}
+.duv{background:#fff}
+
+/* final */
+.fim{position:relative;isolation:isolate;overflow:clip;color:#fff;background:linear-gradient(180deg,#0B1236,#1B3785);display:grid;justify-items:center;text-align:center;gap:24px;padding-block:clamp(72px,10vw,130px)}
+.fim .selo{width:min(380px,80%)}
+.fim .lead{color:#fff;margin:0}
+footer{background:#0B1236}
+.barra{display:none}
+
+@media(max-width:1100px){.prox .fotos{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+  .topo{padding-left:20px}
+  .hero{grid-template-columns:1fr;min-height:0;gap:26px;padding:96px 20px 84px;text-align:center}
+  .hero{display:flex;flex-direction:column;gap:0}
+  .hero>div:nth-of-type(2){display:contents}
+  .hero .selo{width:min(210px,60%)}
+  .hero .quadro{order:1;width:100%;margin-top:18px;border-radius:30px}
+  .hero .quadro img{aspect-ratio:5/4;object-position:50% 45%;border-radius:28px}
+  .hero h1{order:2;margin-top:24px;font-size:clamp(30px,8.6vw,40px)}
+  .hero .lead{order:3;margin:10px 0 22px;font-size:17px}
+  .hero .acoes{order:4;width:100%}
+  .hero .como{order:5}
+  .acoes .btn{width:100%}
+  .dia,.claro{border-radius:32px 32px 0 0}
+  .cab{margin-bottom:26px}
+  .grade{grid-template-columns:1fr;gap:18px}
+  .card img{aspect-ratio:1}
+  .kit,.prox .altar{grid-template-columns:1fr}
+  .prox .fotos{gap:10px}
+  .prox div button{flex-basis:100%}
+  .prox .estudo{grid-template-rows:auto auto}
+  .prox .estudo{border-radius:24px;font-size:20px;padding-bottom:16px}
+  .estudo img{height:180px;padding:12px 10px 0}
+  .prox .largo{grid-template:auto auto/1fr;padding-bottom:16px}
+  .largo img{height:200px}
+  .estudo b{padding:14px 14px 0;gap:12px}
+  .estudo small{font-size:15px}
+  .prox .estudo i{padding:12px 20px;font-size:16px}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px}
+  .bento figure{aspect-ratio:3/4;border-radius:22px}
+  .bento figure:nth-child(n){grid-area:auto}
+  .bento figcaption{left:10px;bottom:10px;padding:6px 14px;font-size:16px}
+  .passos ol{grid-template-columns:1fr}
+  .passos li{display:grid;grid-template-columns:44px 1fr;gap:0 18px;padding:22px}
+  .passos li::before{grid-row:1/3}
+  .passos b{margin:6px 0 4px}
+  .pres ul{grid-template-columns:1fr 1fr;gap:26px 20px}
+  .fato{grid-template-columns:1fr}
+  .barra{display:flex;position:sticky;bottom:0;z-index:9;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -10px 30px -18px rgba(11,18,54,.6)}
+  .barra span{font:500 17px/1.25 var(--jost)}
+  .barra .btn{min-height:50px;padding:10px 24px}
+}
+/* movimento ligado à rolagem, só onde o navegador sabe fazer */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+  .frase span{animation:acender linear both;animation-timeline:--frase;animation-range:cover calc(18% + var(--n)*2.6%) cover calc(26% + var(--n)*2.6%)}
+  .frase{view-timeline:--frase}
+  @keyframes acender{from{opacity:.16}}
+  .bento figure,.passos li{animation:subir linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  @keyframes subir{from{transform:translateY(46px) scale(.97)}}
+}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a href="#inicio"><img src="/presenca/marca/talharia-horizontal-branco.svg" alt="Talharia 3D Studio, voltar ao início" width="132" height="38"></a>
+  <nav aria-label="Nesta página"><a href="#pecas">Peças e preços</a><a href="#comprar">Como comprar</a><a href="#duvidas">Dúvidas</a></nav>
+  <button class="sacola" id="abrir" type="button">Sacola (<span id="conta">0</span>)</button>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="luz" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <img class="selo" src="/presenca/marca/selo-presenca.webp" alt="Coleção Presença, Talharia. Pequenas peças, grandes significados." width="1000" height="524" fetchpriority="high">
+    <h1>Jesus, Maria e José em miniatura, para ficar perto de você</h1>
+    <p class="lead">Para a mesa, a estante e a cabeceira.</p>
+    <div class="acoes">
+      <a class="btn cobre" href="#pecas">Escolher a minha, R$ 16,00</a>
+      <button class="btn vidro" data-trio type="button">Levar os três, R$ 48,00</button>
+    </div>
+    <p class="como">Você escolhe aqui e fecha o pedido pelo WhatsApp.</p>
+  </div>
+  <div class="quadro" id="quadro"><img src="/presenca/imagens/lp-abertura.webp" alt="José, Jesus e Maria, miniaturas sentadas na beira de uma prateleira" width="1300" height="1300" fetchpriority="high"></div>
+</section>
+
+<section class="band dia" id="pecas">
+  <div class="cab"><h2>Escolha a sua</h2><p>Cada peça, R$ 16,00</p></div>
+  <div class="grade" id="grade"></div>
+  <div class="kit">
+    <div><h3>A Sagrada Família completa</h3><p>Jesus, Maria e José juntos, R$ 48,00</p></div>
+    <button class="btn" data-trio type="button">Levar os três</button>
+  </div>
+  <div class="prox">
+    <h3>Próximas miniaturas</h3>
+    <p>Qual você quer ver primeiro? Toque nela e a Fernanda avisa quando chegar.</p>
+    <div class="fotos" id="comfoto"></div>
+    <div id="proximas"></div>
+    <button class="altar" type="button" data-n="Altar de parede"><img src="/presenca/imagens/proxima-altar-de-parede.webp" alt="Estudo digital: altar de parede branco e dourado com miniaturas sentadas em dois andares" width="1185" height="913" loading="lazy"><span style="all:unset"><b>Altar de parede</b><small>Um lugar para reunir a sua coleção, com as miniaturas sentadas na beira.</small><i>Me avise</i></span></button>
+    <p class="nota">As imagens acima são estudos digitais. A peça impressa pode mudar.</p>
+  </div>
+</section>
+
+<section class="band frase"><p id="frase">Alguém que senta ao seu lado e fica com você.</p></section>
+
+<section class="band casa">
+  <h2>Onde a sua vai morar?</h2>
+  <p class="lead">Ela senta na beira e acompanha o dia de quem passa por ali.</p>
+  <div class="bento">
+    <figure><img src="/presenca/imagens/maria-estante.webp" alt="Maria sentada em uma estante de livros" width="639" height="800" loading="lazy"><figcaption>Na estante</figcaption></figure>
+    <figure><img src="/presenca/imagens/jesus-cabeceira.webp" alt="Jesus sentado na mesa de cabeceira, perto do abajur" width="639" height="800" loading="lazy"><figcaption>Na cabeceira</figcaption></figure>
+    <figure><img src="/presenca/imagens/jesus-monitor.webp" alt="Jesus sentado no alto de um monitor" width="639" height="800" loading="lazy"><figcaption>No trabalho</figcaption></figure>
+    <figure><img src="/presenca/imagens/jose-cozinha.webp" alt="José sentado na bancada da cozinha" width="639" height="800" loading="lazy"><figcaption>Na cozinha</figcaption></figure>
+  </div>
+  <p class="nota" style="color:var(--claro)">Imagens ambientadas, sem escala exata.</p>
+</section>
+
+<section class="band passos" id="comprar">
+  <h2>Como comprar</h2>
+  <ol>
+    <li><b>Escolha as peças</b><span>Toque em Levar e elas vão para a sua sacola.</span></li>
+    <li><b>Envie pelo WhatsApp</b><span>O pedido já sai escrito. É só mandar.</span></li>
+    <li><b>Combine com a Fernanda</b><span>Ela confirma prazo, entrega e pagamento.</span></li>
+  </ol>
+</section>
+
+<section class="band claro pres">
+  <h2>Um presente pequeno, que fica por perto</h2>
+  <ul>
+    <li><b>Batizado</b>Uma lembrança para o quarto e para a vida.</li>
+    <li><b>Primeira comunhão</b>Para a mesa de estudos de quem está começando.</li>
+    <li><b>Casa nova</b>A Sagrada Família na primeira prateleira.</li>
+    <li><b>Trabalho novo</b>Companhia na mesa, desde o primeiro dia.</li>
+  </ul>
+  <div class="fato">
+    <h3>Feita em família, em Goiânia</h3>
+    <p><b>4 cm</b>Altura aproximada. Cabe na beira do monitor.</p>
+    <p><b>Impressa em 3D</b>Em PLA, camada por camada. A textura faz parte da peça.</p>
+    <p><b>Energia solar</b>É com ela que cada peça é produzida.</p>
+  </div>
+</section>
+
+<section class="band duv" id="duvidas">
+  <h2>Dúvidas</h2>
+  <div>
+    <details open><summary>Como eu pago?</summary><p>O pagamento é combinado com a Fernanda pelo WhatsApp, depois que ela confirma o prazo e a entrega.</p></details>
+    <details><summary>Vocês enviam para outras cidades?</summary><p>Informe seu CEP na sacola. O valor do frete é confirmado antes do pagamento.</p></details>
+    <details><summary>A peça fica sentada sozinha?</summary><p>Ela foi pensada para a beira de uma superfície plana, como mesa, estante ou prateleira. No carro, use somente com o veículo parado.</p></details>
+    <details><summary>Preciso de várias para um grupo ou encontro.</summary><p>Fale com a Fernanda pelo WhatsApp (62) 98533-8606 e conte a quantidade e a data.</p></details>
+    <details><summary>E se eu quiser devolver?</summary><p>Nas compras feitas a distância, você pode desistir em até 7 dias depois de receber a peça. É só falar com a gente pelo WhatsApp.</p></details>
+  </div>
+</section>
+
+<section class="band fim">
+  <div class="luz" aria-hidden="true"><i></i><i></i></div>
+  <img class="selo" src="/presenca/marca/selo-presenca.webp" alt="" width="1000" height="524" loading="lazy">
+  <h2>Quem vai ficar ao seu lado?</h2>
+  <div class="acoes" style="justify-content:center">
+    <a class="btn cobre" href="#pecas">Escolher a minha, R$ 16,00</a>
+    <button class="btn vidro" data-trio type="button">Levar os três, R$ 48,00</button>
+  </div>
+</section>
+</main>
+<footer>
+  <img src="/presenca/marca/talharia-horizontal-branco.svg" alt="Talharia 3D Studio" width="150" height="43">
+  <span>A fé que toma forma.</span>
+  <span><a href="https://wa.me/5562985338606">WhatsApp</a> &nbsp; <a href="https://www.instagram.com/talhariaoficial">Instagram</a></span>
+</footer>
+<div class="barra"><span>Cada peça<br>R$ 16,00</span><a class="btn cobre" href="#pecas">Escolher a minha</a></div>
+
+<script src="/presenca/sacola.js"></script>
+<script>
+{
+const {MINIS, TRIO, PROXIMAS, PRESENCA, brl, por, zap} = Loja;
+const TEXTO = {
+  jesus:"Senta com você no começo do trabalho, na pausa e no fim do dia.",
+  maria:"Mãos unidas em oração, para quem cuida de todos.",
+  jose:"O homem do silêncio e do trabalho bem feito."
+};
+document.getElementById("grade").innerHTML = MINIS.map(m => `<article class="card">
+  <div class="vista"><img src="/presenca/imagens/presenca-${m.id}.webp" alt="${m.alt}" width="900" height="1125" loading="lazy"></div>
+  <div><div class="lin"><h3>${m.nome}</h3><span class="preco">${brl(PRESENCA)}</span></div>
+  <p>${TEXTO[m.id] || m.texto}</p><button class="btn wide" type="button" data-add="p-${m.id}">Levar ${m.nome}</button></div></article>`).join("");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-add],[data-trio]"); if (!b) return;
+  por(b.dataset.add ? [b.dataset.add] : TRIO);
+});
+const px = document.getElementById("proximas");
+document.getElementById("comfoto").innerHTML = PROXIMAS.filter(p => p.foto).map(p => `<button class="estudo${p.largo ? " largo" : ""}" type="button" data-n="${p.nome}"><img src="/presenca/imagens/${p.foto}.webp" alt="Estudo digital: ${p.nome}" width="${p.w}" height="${p.h}" loading="lazy"><b><span style="all:unset">${p.nome}<small>${p.texto}</small></span><i>Me avise</i></b></button>`).join("");
+px.innerHTML = PROXIMAS.filter(p => !p.foto).map(p => `<button type="button" data-n="${p.nome}">${p.nome}<span>Me avise</span></button>`).join("");
+px.parentElement.onclick = e => { const b = e.target.closest("[data-n]");
+  if (b) zap(`Olá! Vim pela página da Coleção Presença. Me avise quando chegar: ${b.dataset.n}.`); };
+/* cada palavra da frase acende conforme a rolagem */
+const f = document.getElementById("frase");
+f.innerHTML = f.textContent.split(" ").map((p,i) => `<span style="--n:${i}">${p}</span>`).join(" ");
+/* a foto acompanha o mouse */
+if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
+  const q = document.getElementById("quadro"), h = q.parentElement;
+  h.onpointermove = e => { const r = h.getBoundingClientRect();
+    q.style.setProperty("--y", ((e.clientX-r.left)/r.width-.5)*8+"deg");
+    q.style.setProperty("--x", (.5-(e.clientY-r.top)/r.height)*6+"deg"); };
+  h.onpointerleave = () => { q.style.removeProperty("--x"); q.style.removeProperty("--y"); };
+}
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
