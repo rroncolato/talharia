@@ -314,7 +314,7 @@ document.addEventListener("click", e => {
   por(b.dataset.add ? [b.dataset.add] : TRIO);
 });
 const px = document.getElementById("proximas");
-document.getElementById("comfoto").innerHTML = PROXIMAS.filter(p => p.foto).map(p => `<button class="estudo${p.largo ? " largo" : ""}" type="button" data-n="${p.nome}">${p.ex ? '<u class="selo-c" role="img" aria-label="Selo Coleção Original Talharia"></u>' : ""}<img src="/presenca/imagens/${p.foto}.webp" alt="Estudo digital: ${p.nome}" width="${p.w}" height="${p.h}" loading="lazy"><b><span style="all:unset">${p.nome}<small>${p.texto}</small></span><i>Me avise</i></b></button>`).join("");
+document.getElementById("comfoto").innerHTML = PROXIMAS.filter(p => p.foto).map(p => `<button class="estudo${p.largo ? " largo" : ""}" type="button" data-n="${p.nome}">${p.ex ? '<u class="selo-c" role="img" aria-label="Selo Coleção Original Talharia"></u>' : ""}<img src="/presenca/imagens/${p.foto}.webp" alt="${p.real ? "" : "Estudo digital: "}${p.nome}" width="${p.w}" height="${p.h}" loading="lazy"><b><span style="all:unset">${p.nome}<small>${p.texto}</small></span><i>Me avise</i></b></button>`).join("");
 px.innerHTML = PROXIMAS.filter(p => !p.foto).map(p => `<button type="button" data-n="${p.nome}">${p.nome}<span>Me avise</span></button>`).join("");
 px.parentElement.onclick = e => { const b = e.target.closest("[data-n]");
   if (b) zap(`Olá! Vim pela página da Coleção Presença. Me avise quando chegar: ${b.dataset.n}.`); };
