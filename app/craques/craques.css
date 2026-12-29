@@ -111,17 +111,17 @@ body:has(.bc) { background: #0b0c0b; }
 .c-carta[aria-pressed="true"] .c-gira { transform: rotateY(180deg); }
 .c-carta:active .c-gira { scale: .98; }
 .c-face { grid-area: 1 / 1; display: block; padding: 10px 10px 0; border-radius: 14px; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 10px 22px rgb(60 38 0 / .32); }
+/* selo das peças exclusivas, igual ao da Coleção Presença */
+.bc .c-campo .c-original { inset: auto 10px 10px auto; z-index: 2; width: 72px; height: 72px; padding: 3px; border-radius: 50%; background: #fff; object-fit: contain; box-shadow: 0 6px 16px -6px rgb(0 0 0 / .55); }
 .c-verso { transform: rotateY(180deg); }
 .c-campo {
   position: relative; display: grid; place-items: end center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px;
-  background:
-    radial-gradient(circle at 50% 38%, var(--brilho), transparent 62%),
-    repeating-conic-gradient(from 0deg at 50% 45%, rgb(255 255 255 / .13) 0 9deg, transparent 9deg 18deg),
-    var(--cor);
+  /* preto, com uma luz neutra atrás para as partes escuras da peça não sumirem */
+  background: radial-gradient(ellipse 62% 58% at 50% 62%, #3b3d3c, #181a19 62%, transparent) #0b0c0b;
 }
 .bc .c-campo img { position: absolute; inset: 5% 4% 4%; width: 92%; height: 91%; object-fit: contain; object-position: 50% 100%; }
 /* brilho de figurinha especial */
-.c-campo::after { content: ""; position: absolute; inset: -40% -60%; background: linear-gradient(105deg, transparent 44%, rgb(255 255 255 / .5) 50%, transparent 56%); transform: translateX(-60%); animation: brilho 5.5s ease-in-out infinite; }
+.c-campo::after { content: ""; position: absolute; inset: -40% -60%; background: linear-gradient(105deg, transparent 44%, rgb(255 255 255 / .16) 50%, transparent 56%); transform: translateX(-60%); animation: brilho 5.5s ease-in-out infinite; }
 @keyframes brilho { 0%, 55% { transform: translateX(-60%); } 85%, 100% { transform: translateX(60%); } }
 .c-face strong { display: block; padding: 11px 4px 13px; font-size: 25px; font-weight: 800; line-height: 1; text-align: center; }
 .c-figurinhas dl { margin: 0; display: grid; }

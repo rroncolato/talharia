@@ -45,7 +45,7 @@ const CRAQUES: Craque[] = [
     id: "periquito",
     nome: "Mini Periquito",
     torcida: "Goiás",
-    disponivel: false,
+    disponivel: true,
     cor: "#0b7a3b",
     brilho: "#23c466",
     frase: "Aquecendo na beira do campo.",
@@ -322,7 +322,10 @@ export default function Craques() {
                 >
                   <span className="c-gira">
                     <span className="c-face">
-                      <span className="c-campo"><img src={img(`${c.id}-frente`)} alt={`${c.nome} de frente`} loading="lazy" /></span>
+                      <span className="c-campo">
+                        <img src={img(`${c.id}-frente`)} alt={`${c.nome} de frente`} loading="lazy" />
+                        <img className="c-original" src={img("selo-original")} alt="Selo Coleção Original Talharia" width={191} height={194} loading="lazy" />
+                      </span>
                       <strong>{c.nome}</strong>
                     </span>
                     <span className="c-face c-verso">
@@ -433,7 +436,7 @@ export default function Craques() {
             <details open><summary>Qual é o tamanho?</summary><p>5 cm de altura, com o mascote sentado.</p></details>
             <details><summary>De que material são feitos?</summary><p>De PLA, em impressão 3D. As linhas finas na superfície fazem parte do processo.</p></details>
             <details><summary>O banco acompanha o mascote?</summary><p>Não. O valor de R$ 20,00 é de cada mascote, e o banco aparece nas fotos como cenário.</p></details>
-            <details><summary>Quais mascotes posso pedir?</summary><p>Mini Dragolino e Mini Tigre estão em lançamento. O Mini Periquito chega em breve, e você pode pedir para ser avisado.</p></details>
+            <details><summary>Quais mascotes posso pedir?</summary><p>Mini Dragolino, Mini Tigre e Mini Periquito estão em lançamento.</p></details>
             <details><summary>Como faço meu pedido?</summary><p>Escolha os mascotes nesta página e toque em “Quero meu mascote”. O WhatsApp abre com o pedido escrito, e você só precisa enviar.</p></details>
             <details><summary>Como funciona a entrega?</summary><p>A entrega é feita em até 7 dias úteis. O valor é informado no atendimento, antes de você confirmar a compra.</p></details>
             <details><summary>Como é o pagamento?</summary><p>O pagamento é à vista, combinado pelo WhatsApp.</p></details>
