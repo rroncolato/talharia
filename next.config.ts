@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     // landing estática da Coleção Presença em public/presenca
     return [
       { source: "/presenca", destination: "/presenca/index.html" },
+      { source: "/stl", destination: "/stl/index.html" },
       { source: "/home", destination: "/home/index.html" },
     ];
   },
