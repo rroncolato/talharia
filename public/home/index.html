@@ -91,6 +91,11 @@ body{background:var(--perg)}
 .peca-d .in{display:grid}
 .peca-d img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--perg)}
 .peca-d .tx{padding:24px}
+.peca-d .fic{margin:16px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.4}
+.peca-d .fic li{padding:9px 0;border-top:1px solid var(--line)}
+.peca-d .d-ori{display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid var(--line)}
+.peca-d .d-ori p{margin:0;font-size:16px;line-height:1.4}
+.peca-d .d-ori .selo3{display:block;width:72px;height:72px;background:none}
 .peca-d .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--noite);color:var(--perg);font-size:20px}
 
 .card .ft img[src*="/r-"],.breve img[src*="/r-"]{object-fit:contain;background:linear-gradient(170deg,#FDF8F6 45%,#F3DCC0)}
@@ -252,7 +257,9 @@ body{background:var(--perg)}
   <button class="x" type="button" id="d-x" aria-label="Fechar">×</button>
   <div class="in"><img id="d-img" src="data:," alt="">
     <div class="tx"><span class="olho" id="d-col"></span><h2 id="d-nome"></h2><p class="lead" id="d-txt"></p>
-      <div style="display:flex;align-items:center;gap:16px;margin:20px 0"><span class="preco" id="d-pr"></span><span id="d-selo" data-selo></span></div>
+      <ul class="fic" id="d-fic"></ul>
+      <div class="d-ori" id="d-selo"><span data-selo></span><p>O selo marca as peças da Coleção Original Talharia.</p></div>
+      <p class="preco" id="d-pr" style="margin:20px 0"></p>
       <button class="btn wide pill" id="d-acao" type="button"></button></div></div>
 </dialog>
 
@@ -262,18 +269,18 @@ document.documentElement.classList.add("js");
 const $ = id => document.getElementById(id);
 const L = "/presenca/imagens/";
 
-/* ═══ EDITE AQUI ═══  id = entra na sacola · ex = leva o selo Coleção Original */
+/* ═══ EDITE AQUI ═══  id = entra na sacola · ex = leva o selo Coleção Original · t = descrição · d = detalhes da peça */
 const COR = Loja.VERSOES.map(([s,n,c]) => ({s, n: n.replace("Tribos, ",""), c}));
 const P = [
   {c:"Presença",n:"Jesus",f:L+"presenca-jesus.webp",id:"p-jesus",t:"Uma presença serena para acompanhar o seu dia. Cerca de 4 cm."},
   {c:"Presença",n:"Maria",f:L+"presenca-maria.webp",id:"p-maria",t:"Mãos em oração, perto de quem trabalha e de quem descansa. Cerca de 4 cm."},
   {c:"Presença",n:"José",f:L+"presenca-jose.webp",id:"p-jose",t:"O silêncio de quem cuida da casa. Cerca de 4 cm."},
   {c:"Presença",n:"São Bento",f:L+"presenca-sao-bento.webp",id:"p-sao-bento",ex:1,t:"Com a cruz e o báculo."},
-  {c:"Viva Intensamente",n:"Viva Intensamente",f:L+"viva-bronzebranco-1.webp",id:"v-bronzebranco",ex:1,cores:1,t:"14,5 cm de altura. Clássica, branca com base bronze, ou uma das nove cores da Coleção Tribos."},
-  {c:"Calendário",n:"Meus dias com Jesus",f:"/home/img/calendario-angulo.webp",id:"c-calendario",t:"Calendário de mesa para virar à mão, com porta-canetas e a miniatura de Jesus no balanço."},
+  {c:"Viva Intensamente",n:"Viva Intensamente",f:L+"viva-bronzebranco-1.webp",id:"v-bronzebranco",ex:1,cores:1,t:"Despertar o potencial que Deus colocou dentro de você e transformá-lo em amor, serviço e legado.",d:["14,5 cm de altura e 10 cm de largura","Clássica, branca com base bronze, ou uma das nove cores da Coleção Tribos","Pronta em até 7 dias úteis"]},
+  {c:"Calendário",n:"Meus dias com Jesus",f:"/home/img/calendario-angulo.webp",id:"c-calendario",ex:1,t:"Um calendário de mesa para virar à mão, com porta-canetas e a miniatura de Jesus no balanço, acompanhando cada dia do ano.",d:["Miniatura de Jesus e porta-canetas inclusos","Pronto em até 7 dias úteis"]},
   {c:"Decoração",n:"Ele está no barco",f:"/home/img/ele-esta-no-barco.webp",t:"Ondas em relevo, o barco de papel e a lembrança de que Ele está no barco."},
   {c:"Decoração",n:"Ele Vive",f:"/home/img/ele-vive.webp",t:"Cruz, manto e a certeza da Páscoa em uma peça de mesa."},
-  {c:"Decoração",n:"Placa Viva Intensamente",f:"/home/img/placa-viva.webp",t:"A frase em relevo, para a estante ou a mesa."},
+  {c:"Decoração",n:"Placa Viva Intensamente",f:"/home/img/placa-viva.webp",ex:1,t:"A frase em relevo, para a estante ou a mesa."},
   {c:"Personalizados",n:"Árvores com nomes",f:"/home/img/arvores.webp",t:"Peças com nomes para presentear e guardar com carinho."},
   {c:"Natal",n:"Presépio Minha Família Vossa É",f:"/home/img/presepio-familia.webp",t:"A Sagrada Família em uma peça que celebra a casa como lugar de fé, encontro e memória."},
   {c:"Natal",n:"Presépio Minimalista",f:"/home/img/presepio-minimalista.webp",t:"A Sagrada Família em linhas simples."},
@@ -307,7 +314,7 @@ $("grid").onclick = e => {
   if (b.dataset.add) return agir(P[b.dataset.add]);
   const p = P[b.dataset.ver];
   $("d-img").src = p.f; $("d-img").alt = p.n; $("d-col").textContent = p.c; $("d-nome").textContent = p.n;
-  $("d-txt").textContent = p.t; $("d-pr").textContent = preco(p); $("d-selo").hidden = !p.ex;
+  $("d-txt").textContent = p.t; $("d-fic").innerHTML = [...(p.d||[]),"Impressão 3D em PLA, feita em família, em Goiânia"].map(x=>`<li>${x}</li>`).join(""); $("d-pr").textContent = preco(p); $("d-selo").hidden = !p.ex;
   $("d-acao").textContent = p.id ? "Adicionar à sacola" : p.br ? "Me avise pelo WhatsApp" : "Pedir orçamento no WhatsApp";
   $("d-acao").onclick = () => { $("det").close(); agir(p); };
   $("det").showModal();
