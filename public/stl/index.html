@@ -18,20 +18,42 @@ p{margin:0;max-width:56ch}img{display:block;max-width:100%}
 .b{padding:clamp(44px,6vw,84px) max(5vw,20px)}.w{max-width:1120px;margin:auto}
 :focus-visible{outline:3px solid #b98f45;outline-offset:3px}
 .bt{display:inline-block;background:var(--ol);color:var(--ma);font-weight:600;text-decoration:none;padding:15px 28px;border-radius:8px}
-.top{background:var(--ol);color:var(--ma);display:grid;grid-template-columns:1.15fr 1fr}
-.top>div{padding:clamp(30px,4vw,52px) clamp(24px,5vw,72px) clamp(44px,6vw,80px) max(5vw,20px,calc((100vw - 1120px)/2));display:flex;flex-direction:column}
-.top .logo{width:180px;margin-left:-8px}.top h1{margin-top:auto;padding-top:48px}.top p{margin-top:20px;font-size:19px;color:#e9e6dc}
+.top{position:relative;background:var(--ol);color:var(--ma);display:flex;min-height:clamp(600px,50vw,860px)}
+.top>div{position:relative;width:100%;max-width:1120px;margin:auto;padding-block:clamp(30px,3.4vw,52px);align-self:stretch;display:flex;flex-direction:column}
+.top .logo{width:180px;margin-left:-8px}.top h1{margin-top:auto;padding-top:32px;max-width:8.4em;font-size:clamp(38px,4.5vw,64px)}.top p{margin-top:20px;font-size:19px;color:#f0ede4;max-width:min(24em,33vw)}
 .top .bt{background:var(--ar);color:var(--tx);margin:30px 0 auto;align-self:flex-start}
-.top .f{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.top picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#39472f 0,#39472ff0 22%,#39472fb8 36%,#39472f00 56%)}
+.top .f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+@media(max-width:1220px){.top>div{margin-inline:5vw}}
+@media(max-width:1060px){.top{flex-direction:column-reverse;min-height:0}.top>div{width:auto;margin-inline:max(5vw,20px);padding-bottom:44px}.top h1{padding-top:36px}.top p{max-width:none}.top picture::after{display:none}.top .f{position:static;height:auto;aspect-ratio:1/1;max-height:80vh;object-position:50% 52%}}
 .so{background:var(--ar);padding-block:26px}.so p{max-width:none;font-size:18px}.so p.av{font-size:14px;color:var(--tx);margin-top:8px}.so strong{font-family:Jost,sans-serif;font-size:22px;font-weight:600;display:block;line-height:1.3}
-@media(max-width:800px){.top{grid-template-columns:1fr}.top>div{padding-right:max(5vw,20px)}.top h1{padding-top:36px}.top .f{height:auto;aspect-ratio:1/1}}
 </style></head><body>
-<header class="top"><div><img class="logo" src="/stl/logo.svg" alt="Talharia STL">
+<header class="top"><picture><source media="(max-width:1060px)" srcset="/stl/real-0.jpg" width="1080" height="1350"><img class="f" src="/stl/hero.jpg" width="2768" height="1377" alt="Foto real do calendário Meus dias com Jesus impresso em verde militar, com argolas douradas, porta-canetas e o Mini Jesus no balanço"></picture><div><img class="logo" src="/stl/logo.svg" alt="Talharia STL">
 <h1>Arquivos 3D testados e aprovados pela Talharia</h1>
 <p>Qualidade de oficina a um preço acessível. Você recebe o arquivo, imprime na sua impressora e pode vender a peça pronta.</p>
 <a class="bt" href="#calendario">Ver o arquivo</a></div>
-<img class="f" src="/stl/mesa.jpg" alt="Calendário Meus dias com Jesus em azul, sobre uma mesa de madeira, com lápis e caneta no porta-canetas"></header>
-<section class="b so" aria-label="O que você está comprando"><div class="w"><p><strong>Aqui você compra somente o arquivo digital.</strong>A peça impressa não está inclusa e nada é enviado pelos Correios.</p><p class="av">*Imagens ilustrativas, geradas por IA. Mini Jesus não incluso no arquivo.</p></div></section>
+</header>
+<section class="b so" aria-label="O que você está comprando"><div class="w"><p><strong>Aqui você compra somente o arquivo digital.</strong>A peça impressa não está inclusa e nada é enviado pelos Correios.</p><p class="av">*A foto acima é da peça real, impressa na Talharia. Mini Jesus não incluso no arquivo.</p></div></section>
+<style>
+.re{padding-bottom:0}.ca{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.ca p{margin-top:12px}
+.ca div:last-child{display:flex;gap:10px;flex:none}
+.ca button{width:48px;height:48px;border:1.5px solid var(--ol);border-radius:50%;background:none;color:var(--ol);cursor:pointer;display:grid;place-items:center}
+.ca button:hover{background:var(--ol);color:var(--ma)}.ca button:disabled{opacity:.3;pointer-events:none}
+.fo{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 0 14px;list-style:none;scrollbar-width:thin;scrollbar-color:var(--ol) #39472f22}
+.fo li{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;margin:0}
+.fo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.fo span{display:block;font-size:16px;margin-top:10px}
+@media(max-width:800px){.fo{gap:12px}.fo li{flex-basis:84%}.ca div:last-child{display:none}}
+</style>
+<section class="b re" aria-labelledby="rt"><div class="w"><div class="ca"><div><h2 id="rt">Veja a peça impressa</h2><p>Fotos reais do calendário, impresso aqui na Talharia em verde militar.</p></div>
+<div><button type="button" id="an" aria-label="Fotos anteriores"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" id="pr" aria-label="Próximas fotos"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
+<ul class="fo" id="fo" tabindex="0" aria-label="Fotos reais da peça impressa">
+<li><img src="/stl/real-1.jpg" width="1080" height="1350" loading="lazy" alt="Calendário impresso visto de frente, na data 29 de dezembro"><span>De frente</span></li>
+<li><img src="/stl/real-2.jpg" width="1080" height="1350" loading="lazy" alt="Detalhe do Mini Jesus sentado no balanço"><span>Detalhe do balanço</span></li>
+<li><img src="/stl/real-3.jpg" width="1080" height="1350" loading="lazy" alt="Calendário impresso visto de cima, com o porta-canetas aberto"><span>Vista de cima</span></li>
+<li><img src="/stl/real-4.jpg" width="1080" height="1350" loading="lazy" alt="Calendário impresso visto de lado, com as argolas douradas em primeiro plano"><span>De lado</span></li>
+<li><img src="/stl/real-5.jpg" width="1080" height="1350" loading="lazy" alt="Calendário impresso na data 30 de dezembro"><span>Virando o dia</span></li>
+</ul><p class="av">*Mini Jesus não incluso no arquivo.</p></div></section>
 <style>
 .pr .w{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
 .gal>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:#cdb5a6}
@@ -53,7 +75,7 @@ footer{background:var(--ol);color:var(--ma)}footer .w{display:flex;flex-wrap:wra
 <main><section class="b pr" id="calendario"><div class="w">
 <div class="gal"><img id="g" src="/stl/salvia.jpg" width="1200" height="800" alt="Calendário Meus dias com Jesus em verde sálvia">
 <div class="co" id="c" role="group" aria-label="Ver em outra cor"></div>
-<p class="av">*Imagem ilustrativa, gerada por IA. Mini Jesus não incluso no arquivo. A cor depende do filamento que você usar.</p></div>
+<p class="av">*Imagem ilustrativa, gerada por IA, para mostrar as cores. Mini Jesus não incluso no arquivo. A cor depende do filamento que você usar.</p></div>
 <div><h2>Calendário Meus dias com Jesus</h2><p class="v">Arquivo STL, versão 1.0</p>
 <p class="d">Um calendário de mesa para virar à mão, um dia por vez, com porta-canetas e um balanço para a miniatura que você escolher.</p>
 <p class="r">R$ 25<small>pelo arquivo</small></p>
@@ -68,4 +90,9 @@ const C=[['salvia','Verde sálvia','#a3b092'],['rosa','Rosa claro','#e9b3bb'],['
 const c=document.getElementById('c'),g=document.getElementById('g');
 c.innerHTML=C.map((x,i)=>`<button type="button" data-i="${i}" aria-label="${x[1]}" aria-pressed="${!i}" style="--c:${x[2]}"><i></i></button>`).join('')+'<span aria-live="polite">Verde sálvia</span>';
 c.onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=C[b.dataset.i];g.src='/stl/'+x[0]+'.jpg';g.alt='Calendário Meus dias com Jesus em '+x[1].toLowerCase();c.lastChild.textContent=x[1];c.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k===b))};
+const f=document.getElementById('fo'),an=document.getElementById('an'),pr=document.getElementById('pr'),q=matchMedia('(prefers-reduced-motion:reduce)');
+const go=d=>f.scrollBy({left:d*(f.children[1].offsetLeft-f.children[0].offsetLeft),behavior:q.matches?'auto':'smooth'});
+const st=()=>{an.disabled=f.scrollLeft<5;pr.disabled=f.scrollLeft+f.clientWidth>f.scrollWidth-5};
+an.onclick=()=>go(-1);pr.onclick=()=>go(1);f.onscroll=st;addEventListener('resize',st);st();
+f.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
 }</script></body></html>
