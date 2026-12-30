@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talharia 3D Studio | A fé que toma forma</title>
+<link rel="canonical" href="https://talharia.com.br/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://talharia.com.br/">
+<meta property="og:title" content="Talharia 3D Studio | A fé que toma forma"><meta property="og:description" content="Peças de fé com design contemporâneo, feitas em família, em Goiânia.">
+<meta property="og:image" content="https://talharia.com.br/presenca/imagens/compartilhar.jpg">
 <meta name="description" content="Peças de fé com design contemporâneo, feitas em família, em Goiânia.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -24,7 +28,7 @@ body{background:var(--perg)}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
 .slide.on{opacity:1;visibility:visible}
 .slide img{width:100%;height:66%;object-fit:cover;transform:scale(1.02);transition:transform 7s linear}
-.slide.on img{transform:scale(1.12)}
+.slide.on img{transform:scale(1.06)}
 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#1A1E2E 66%)}
 .txt{position:absolute;z-index:2;left:20px;right:20px;bottom:86px;max-width:640px}
 .txt h1,.txt h2{font-size:clamp(40px,11vw,76px);line-height:1}
@@ -83,7 +87,7 @@ body{background:var(--perg)}
 .posts iframe{flex:0 0 min(326px,86vw);height:500px;border:0;border-radius:18px;background:#fff;scroll-snap-align:start}
 .redes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 
-.peca-d{margin:auto;width:min(920px,calc(100vw - 24px));height:auto;max-height:92dvh;border-radius:24px;overflow:auto}
+.peca-d{margin:auto;width:min(920px,calc(100vw - 24px));height:fit-content;max-height:92dvh;border-radius:24px;overflow:auto}
 .peca-d .in{display:grid}
 .peca-d img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--perg)}
 .peca-d .tx{padding:24px}
@@ -107,58 +111,116 @@ body{background:var(--perg)}
   .peca-d .in{grid-template-columns:1fr 1fr;align-items:center}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.js .rv{opacity:1;transform:none}}
+
+/* ajustes da nova HOME */
+.slide img{height:62%;object-position:50% 40%}
+.slide.claro{color:var(--ink);background:radial-gradient(circle at 70% 35%,#FBF7EC,#E6DCC4)}
+.slide.claro::after{display:none}.slide.claro .txt p{color:#4A4F62}
+.slide.claro img{position:absolute;right:50%;top:4%;width:auto;height:52%;transform:translateX(50%);object-fit:contain;filter:drop-shadow(0 18px 18px rgba(60,40,20,.3))}
+.slide.claro.on img{transform:translateX(50%)}
+.gigante{position:absolute;left:0;right:0;top:16%;text-align:center;font:500 34vw/1 var(--jost);color:rgba(201,130,68,.2)}
+.claro-on .pontos i{background:rgba(26,30,46,.2)}
+.rapido{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 20px;background:#fff}
+.rapido button{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:16px;background:none;text-align:left;font:500 16px/1.25 var(--jost)}
+.rapido img{width:52px;height:60px;object-fit:cover;border-radius:10px}
+.rapido small{display:block;font-size:15px;color:var(--cobre-txt)}
+.bento img{object-position:50% 45%}
+.bento .rec{background:var(--cobre)}.bento .rec img{object-fit:contain;padding:18px 0 70px}
+.bento .rec span{background:none;color:#14172A}
+.certezas{display:grid;gap:18px;padding:28px 20px;background:#fff}
+.certezas b{display:block;font:500 18px var(--jost)}.certezas span{color:var(--soft);font-size:15px}
+.card .bol{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 6px 10px}
+.bol button{height:30px;padding:0;border:0;background:none;display:grid;place-items:center}
+.bol i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(26,30,46,.3)}
+.bol [aria-pressed=true] i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cobre)}
+.card .btn{text-align:center}
+.calend{background:#3F4A33;color:var(--perg)}
+.calend .lead{color:#DDE0CF}.calend .fts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.calend .fts img{border-radius:18px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn.linha-b{background:none;border:1px solid currentColor;color:inherit}
+.manif{background:var(--cobre);color:#14172A}
+.manif h2{max-width:18ch}.manif p{font:400 21px/1.45 var(--jost);max-width:44ch;margin-top:20px}
+.breve button{width:100%;min-height:44px;margin-top:8px;border:1px solid rgba(242,234,216,.4);border-radius:11px;background:none;font:500 15px var(--jost)}
+.mural{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px}
+.mural img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+@media(min-width:760px){
+  .slide img{height:100%;width:60%;margin-left:40%;object-position:50% 50%}
+  .slide::after{background:linear-gradient(90deg,#1A1E2E 40%,rgba(26,30,46,.35) 62%,transparent 80%)}
+  .slide.cheio img{width:100%;margin:0}.slide.cheio::after{background:linear-gradient(90deg,rgba(14,17,30,.8) 15%,transparent 60%)}
+  .slide.claro img{right:13%;top:6%;width:auto;margin:0;height:86%;transform:none}.slide.claro.on img{transform:none}
+  .gigante{top:18%;left:26%;right:auto;font-size:min(24vw,360px)}
+  .rapido{grid-template-columns:repeat(4,minmax(0,230px));justify-content:center}
+  .bento{grid-template-columns:repeat(3,1fr);grid-auto-rows:340px}.bento a:first-child{grid-row:auto}
+  .certezas{grid-template-columns:repeat(4,1fr);padding:32px max(5vw,calc((100vw - 1240px)/2))}
+  .calend .duas{grid-template-columns:.9fr 1.1fr;align-items:center}.calend .fts{margin:0}
+  .mural{grid-template-columns:repeat(6,1fr)}
+  .manif .duas{align-items:center}
+}
 </style>
 </head>
 <body>
 <header class="topo">
   <a href="#inicio"><img src="/presenca/marca/talharia-horizontal-branco.svg" alt="Talharia 3D Studio" width="132" height="38"></a>
-  <nav><a href="#colecoes">Coleções</a><a href="#catalogo">Catálogo</a><a href="#historia">História</a><a href="#instagram">Instagram</a></nav>
+  <nav><a href="#colecoes">Coleções</a><a href="#catalogo">Catálogo</a><a href="#calendario">Calendário</a><a href="#historia">História</a></nav>
   <button class="sacola pill" id="abrir" type="button">Sacola (<span id="conta">0</span>)</button>
 </header>
 <main id="inicio">
-
 <section class="hero" aria-roledescription="carrossel" aria-label="Destaques">
-  <div class="slide on">
-    <img src="/presenca/imagens/lp-abertura.webp" alt="José, Jesus e Maria, miniaturas sentadas em uma prateleira">
-    <div class="txt"><h1>A fé que toma forma.</h1><p>Coleção Presença: miniaturas que sentam ao seu lado e ficam com você.</p><a class="btn cobre pill" href="#catalogo" data-f="Presença">Ver a Presença</a></div>
-  </div>
-  <div class="slide">
-    <img src="/home/img/presepio-croche.webp" alt="Presépio estilo crochê">
-    <div class="txt"><h2>Natal na sua casa.</h2><p>Presépios, árvores com os nomes da família e peças sob encomenda.</p><a class="btn cobre pill" href="#catalogo" data-f="Natal">Ver o Natal</a></div>
-  </div>
-  <div class="slide">
-    <img src="/home/img/ele-vive.webp" alt="Peça Ele Vive, com cruz e manto">
-    <div class="txt"><h2>Uma peça para ficar.</h2><p>Design contemporâneo, feito em família, camada por camada, em Goiânia.</p><a class="btn cobre pill" href="#catalogo" data-f="Todos">Ver o catálogo</a></div>
-  </div>
+  <div class="slide on"><img src="/presenca/imagens/lp-abertura.webp" alt="José, Jesus e Maria, miniaturas sentadas em uma prateleira">
+    <div class="txt"><h1>A fé que toma forma.</h1><p>Coleção Presença: miniaturas que sentam ao seu lado e ficam com você.</p><a class="btn cobre pill" href="#catalogo" data-f="Presença">Ver a Presença</a></div></div>
+  <div class="slide cheio"><picture><source media="(max-width:759px)" srcset="/home/img/calendario-angulo.webp"><img src="/home/img/calendario-largo.webp" alt="Calendário de mesa verde com Jesus sentado em um balanço"></picture>
+    <div class="txt"><h2>Meus dias com Jesus.</h2><p>O calendário de mesa que você vira à mão, um dia por vez.</p><a class="btn cobre pill" href="#calendario">Conhecer o calendário</a></div></div>
+  <div class="slide claro"><div class="gigante" aria-hidden="true">VIVA</div><img src="/home/img/viva-recorte.webp" alt="Peça Viva Intensamente vermelha, uma mão com três dedos erguidos">
+    <div class="txt"><h2>Viva Intensamente.</h2><p>Não basta existir. É preciso fazer a vida valer a pena.</p><a class="btn cobre pill" href="#catalogo" data-f="Viva Intensamente">Escolher a minha cor</a></div></div>
+  <div class="slide"><img src="/home/img/trio.webp" style="object-position:50% 68%" alt="Três mini mascotes de futebol sentados no banco de reservas">
+    <div class="txt"><h2>Banco dos Craques.</h2><p>Pequenos no tamanho. Gigantes na torcida.</p><a class="btn cobre pill" href="/craques">Ver os mascotes</a></div></div>
   <div class="pontos" id="pontos"></div>
 </section>
-
+<div class="rapido" id="rapido"></div>
 <div class="faixa" aria-hidden="true" id="faixa"></div>
 
 <section class="sec" id="colecoes">
   <h2 class="rv">Coleções</h2>
   <div class="bento">
     <a class="rv" href="#catalogo" data-f="Presença"><img src="/presenca/imagens/presenca-familia.webp" alt="" loading="lazy"><span><b>Presença</b>Miniaturas, R$ 16,00</span></a>
-    <a class="rv" href="#catalogo" data-f="Natal"><img src="/home/img/presepio-familia.webp" alt="" loading="lazy"><span><b>Natal</b>Sob encomenda</span></a>
-    <a class="rv" href="#catalogo" data-f="Viva Intensamente"><img src="/presenca/imagens/viva-bronzebranco-1.webp" alt="" loading="lazy"><span><b>Viva Intensamente</b>Dez versões</span></a>
-    <a class="rv" href="#catalogo" data-f="Decoração"><img src="/home/img/ele-vive-detalhe.webp" alt="" loading="lazy"><span><b>Decoração de fé</b>Para a casa</span></a>
-    <a class="rv" href="#catalogo" data-f="Personalizados"><img src="/home/img/arvores.webp" alt="" loading="lazy"><span><b>Personalizados</b>Famílias, grupos e empresas</span></a>
+    <a class="rv rec" href="#catalogo" data-f="Viva Intensamente"><img src="/home/img/viva-recorte.webp" alt="" loading="lazy"><span><b>Viva Intensamente</b>Dez versões, R$ 45,00</span></a>
+    <a class="rv" href="#calendario"><img src="/home/img/calendario-detalhe.webp" alt="" loading="lazy"><span><b>Meus dias com Jesus</b>Calendário de mesa, R$ 90,00</span></a>
+    <a class="rv" href="/craques"><img src="/home/img/trio.webp" style="object-position:50% 72%" alt="" loading="lazy"><span><b>Banco dos Craques</b>Mini mascotes, R$ 20,00</span></a>
+    <a class="rv" href="#catalogo" data-f="Personalizados"><img src="/home/img/arvores.webp" alt="" loading="lazy"><span><b>Personalizados</b>Com o nome da família</span></a>
+    <a class="rv" href="#catalogo" data-f="Decoração"><img src="/home/img/ele-vive.webp" alt="" loading="lazy"><span><b>Decoração de fé</b>Para a casa</span></a>
   </div>
 </section>
 
-<section class="sec" id="catalogo" style="padding-top:0">
+<div class="certezas">
+  <p><b>Feito em família</b><span>Em Goiânia, camada por camada</span></p>
+  <p><b>Pedido no WhatsApp</b><span>A gente confirma com você</span></p>
+  <p><b>Outras cidades</b><span>Frete confirmado antes de pagar</span></p>
+  <p><b>7 dias para desistir</b><span>Nas compras a distância</span></p>
+</div>
+
+<section class="sec" id="catalogo">
   <h2 class="rv">Catálogo</h2>
   <div class="filtros" id="filtros" role="group" aria-label="Filtrar por coleção"></div>
   <div class="grid" id="grid"></div>
 </section>
 
+<section class="sec calend" id="calendario"><div class="duas">
+  <div><h2>Meus dias com Jesus</h2><p class="lead">Um calendário de mesa para virar à mão, com porta-canetas e a miniatura de Jesus no balanço, acompanhando cada dia do ano.</p><p class="preco" style="margin-top:22px;font-size:32px">R$ 90,00</p>
+    <div class="acoes"><button class="btn cobre pill" type="button" id="q-cal">Adicionar à sacola</button><a class="btn linha-b pill" href="/stl">Tenho impressora 3D</a></div></div>
+  <div class="fts"><img src="/home/img/calendario-frente.webp" alt="Calendário visto de frente, marcando 29 de dezembro" loading="lazy"><img src="/home/img/calendario-detalhe.webp" alt="Detalhe da miniatura de Jesus no balanço" loading="lazy"></div>
+</div></section>
+
+<section class="sec manif"><div class="duas">
+  <h2>Viver intensamente não é fazer tudo.</h2>
+  <div><p>É não passar pela vida sem descobrir por que você foi criado.</p><p>Não basta acreditar. É preciso decidir. Não basta receber amor. É preciso amar.</p><p>Viva com fé. Viva com propósito. Viva para servir.</p></div>
+</div></section>
+
 <section class="sec escuro">
-  <span class="olho">Lançamento em breve</span>
-  <h2>Próximas da Presença</h2>
-  <p class="lead">O que a Talharia está preparando. Estudos digitais, ainda sem data nem preço.</p>
+  <span class="olho">Lançamento em breve</span><h2>O que estamos preparando</h2>
+  <p class="lead">Estudos digitais, ainda sem data nem preço. Toque em Me avise na peça que você quer ver primeiro.</p>
   <div class="breve" id="breve" tabindex="0" aria-label="Próximas peças"></div>
 </section>
-
 <section class="sec" id="historia">
   <div class="duas">
     <div class="rv">
@@ -177,21 +239,15 @@ body{background:var(--perg)}
 </section>
 
 <section class="sec escuro" id="instagram">
-  <span class="olho">@talhariaoficial</span>
-  <h2>No Instagram</h2>
-  <div class="posts" id="posts"></div>
-  <div class="redes">
-    <a class="btn cobre pill" href="https://instagram.com/talhariaoficial" target="_blank" rel="noopener">Seguir no Instagram</a>
-    <a class="btn cobre pill" href="https://wa.me/5562985338606" target="_blank" rel="noopener">Falar no WhatsApp</a>
-  </div>
+  <h2>No Instagram</h2><p class="lead">@talhariaoficial</p>
+  <div class="mural"><img src="/presenca/imagens/presenca-jesus.webp" alt="" loading="lazy"><img src="/home/img/calendario-angulo.webp" alt="" loading="lazy"><img src="/home/img/ele-vive.webp" alt="" loading="lazy"><img src="/presenca/imagens/viva-azul-1.webp" alt="" loading="lazy"><img src="/home/img/placa-viva.webp" alt="" loading="lazy"><img src="/presenca/imagens/presenca-sao-bento.webp" alt="" loading="lazy"></div>
+  <div class="redes"><a class="btn cobre pill" href="https://instagram.com/talhariaoficial" target="_blank" rel="noopener">Seguir no Instagram</a><button class="btn linha-b pill" type="button" id="falar">Falar no WhatsApp</button></div>
 </section>
 </main>
-
 <footer class="sec escuro" style="padding-block:40px;border-top:1px solid #333A55">
   <img src="/presenca/marca/talharia-horizontal-branco.svg" alt="Talharia 3D Studio" width="150" height="43">
-  <p style="margin-top:12px">Goiânia, Goiás · <a href="https://wa.me/5562985338606">WhatsApp (62) 98533-8606</a> · <a href="https://instagram.com/talhariaoficial">@talhariaoficial</a></p>
+  <p>Goiânia, Goiás · <a href="https://wa.me/5562985928423" target="_blank" rel="noopener">WhatsApp (62) 98592-8423</a> · <a href="https://instagram.com/talhariaoficial" target="_blank" rel="noopener">@talhariaoficial</a></p>
 </footer>
-
 <dialog class="peca-d" id="det" aria-labelledby="d-nome">
   <button class="x" type="button" id="d-x" aria-label="Fechar">×</button>
   <div class="in"><img id="d-img" src="data:," alt="">
@@ -207,27 +263,23 @@ const $ = id => document.getElementById(id);
 const L = "/presenca/imagens/";
 
 /* ═══ EDITE AQUI ═══  id = entra na sacola · ex = leva o selo Coleção Original */
+const COR = Loja.VERSOES.map(([s,n,c]) => ({s, n: n.replace("Tribos, ",""), c}));
 const P = [
   {c:"Presença",n:"Jesus",f:L+"presenca-jesus.webp",id:"p-jesus",t:"Uma presença serena para acompanhar o seu dia. Cerca de 4 cm."},
   {c:"Presença",n:"Maria",f:L+"presenca-maria.webp",id:"p-maria",t:"Mãos em oração, perto de quem trabalha e de quem descansa. Cerca de 4 cm."},
   {c:"Presença",n:"José",f:L+"presenca-jose.webp",id:"p-jose",t:"O silêncio de quem cuida da casa. Cerca de 4 cm."},
   {c:"Presença",n:"São Bento",f:L+"presenca-sao-bento.webp",id:"p-sao-bento",ex:1,t:"Com a cruz e o báculo."},
-  {c:"Viva Intensamente",n:"Viva Intensamente",f:L+"viva-bronzebranco-1.webp",id:"v-bronzebranco",ex:1,t:"Clássica: branca com base bronze. 14,5 cm de altura."},
-  {c:"Viva Intensamente",n:"Viva Intensamente, azul",f:L+"viva-azul-1.webp",id:"v-azul",ex:1,t:"Coleção Tribos: uma cor para cada pessoa da equipe."},
-  {c:"Viva Intensamente",n:"Viva Intensamente, vermelha",f:L+"viva-vermelho-1.webp",id:"v-vermelho",ex:1,t:"Coleção Tribos: uma cor para cada pessoa da equipe."},
-  {c:"Coleção Original",n:"Santa Cecília",f:"/home/img/r-santa-cecilia.webp",ex:1,br:1,t:"Padroeira dos músicos. Estudo digital, ainda sem data nem preço."},
-  {c:"Coleção Original",n:"Os quatro Evangelistas",f:"/home/img/r-quatro-evangelistas.webp",ex:1,br:1,t:"Mateus, Marcos, Lucas e João, cada um com o seu símbolo. Estudo digital, ainda sem data nem preço."},
-  {c:"Coleção Original",n:"Divino Pai Eterno",f:"/home/img/r-divino-pai-eterno.webp",ex:1,br:1,t:"O Pai, o Filho e o Espírito Santo com Maria. Estudo digital, ainda sem data nem preço."},
-  {c:"Coleção Original",n:"Padre Pio",f:"/home/img/r-padre-pio.webp",ex:1,br:1,t:"Com o hábito e a estola. Estudo digital, ainda sem data nem preço."},
-  {c:"Natal",n:"Presépio Minha Família Vossa É",f:"/home/img/presepio-familia.webp",t:"A Sagrada Família em uma peça que celebra a casa como lugar de fé, encontro e memória."},
-  {c:"Natal",n:"Presépio estilo crochê",f:"/home/img/presepio-croche.webp",t:"Uma cena do nascimento de Jesus com textura acolhedora."},
-  {c:"Natal",n:"Feliz Natal",f:"/home/img/feliz-natal.webp",t:"Uma mensagem que entra na casa e anuncia a temporada."},
-  {c:"Personalizados",n:"Árvores com nomes",f:"/home/img/arvores.webp",t:"Peças com nomes para presentear e guardar cada Natal com carinho."},
+  {c:"Viva Intensamente",n:"Viva Intensamente",f:L+"viva-bronzebranco-1.webp",id:"v-bronzebranco",ex:1,cores:1,t:"14,5 cm de altura. Clássica, branca com base bronze, ou uma das nove cores da Coleção Tribos."},
+  {c:"Calendário",n:"Meus dias com Jesus",f:"/home/img/calendario-angulo.webp",id:"c-calendario",t:"Calendário de mesa para virar à mão, com porta-canetas e a miniatura de Jesus no balanço."},
   {c:"Decoração",n:"Ele está no barco",f:"/home/img/ele-esta-no-barco.webp",t:"Ondas em relevo, o barco de papel e a lembrança de que Ele está no barco."},
   {c:"Decoração",n:"Ele Vive",f:"/home/img/ele-vive.webp",t:"Cruz, manto e a certeza da Páscoa em uma peça de mesa."},
-  {c:"Decoração",n:"Placa Viva Intensamente",f:"/home/img/placa-viva.webp",t:"A frase em relevo, para a estante ou a mesa."}
+  {c:"Decoração",n:"Placa Viva Intensamente",f:"/home/img/placa-viva.webp",t:"A frase em relevo, para a estante ou a mesa."},
+  {c:"Personalizados",n:"Árvores com nomes",f:"/home/img/arvores.webp",t:"Peças com nomes para presentear e guardar com carinho."},
+  {c:"Natal",n:"Presépio Minha Família Vossa É",f:"/home/img/presepio-familia.webp",t:"A Sagrada Família em uma peça que celebra a casa como lugar de fé, encontro e memória."},
+  {c:"Natal",n:"Presépio Minimalista",f:"/home/img/presepio-minimalista.webp",t:"A Sagrada Família em linhas simples."},
+  {c:"Natal",n:"Presépio estilo crochê",f:"/home/img/presepio-croche.webp",t:"Uma cena do nascimento de Jesus com textura acolhedora."},
+  {c:"Natal",n:"Feliz Natal",f:"/home/img/feliz-natal.webp",t:"Uma mensagem que entra na casa e anuncia a temporada."}
 ];
-const POSTS = ["p/DhIGAngkyGM","p/DhICqqrjxsn","p/Dgvdg6CDt8V","reel/De-Eh4TBwlf","reel/Dezj7ICpp8u","p/DdRf59eBa0U"];
 
 /* selo oficial: arquivo original em CLIENTES/TALHARIA/selo-exclusivo-preto.png */
 const selo = `<img class="selo3" src="/home/img/selo-preto.webp" alt="Selo Coleção Original Talharia">`;
@@ -238,12 +290,12 @@ $("faixa").innerHTML = "<div><span>Feito em família</span><span>Feito em Goiân
 
 /* catálogo */
 let filtro = "Todos";
-const preco = p => p.id ? Loja.brl(p.id[0]==="p" ? Loja.PRESENCA : 45) : p.br ? "Em breve" : "Sob consulta";
+const preco = p => p.id ? Loja.brl(Loja.PROD[p.id].preco) : p.br ? "Em breve" : "Sob consulta";
 const agir = p => p.id ? Loja.por([p.id]) : Loja.zap(p.br ? `Olá! Vim pelo site da Talharia. Quero ser avisado quando chegar: ${p.n}.` : `Olá! Vim pelo site da Talharia e quero saber sobre: ${p.n}.`);
 function listar(){
   $("grid").innerHTML = P.map((p,i) => filtro !== "Todos" && p.c !== filtro ? "" : `<article class="card">
     <button class="ft" type="button" data-ver="${i}" aria-label="Ver ${p.n}"><img src="${p.f}" alt="${p.n}" loading="lazy">${p.ex ? '<img class="selo-c" src="/home/img/selo-preto.webp" alt="Coleção Original">' : ""}</button>
-    <h3>${p.n}</h3><p class="pr">${preco(p)}</p><button class="btn" type="button" data-add="${i}">${p.id ? "Adicionar" : p.br ? "Me avise" : "Orçar"}</button></article>`).join("");
+    <h3>${p.n}</h3><p class="pr">${preco(p)}</p>${p.cores ? `<div class="bol">${COR.map(k=>`<button type="button" data-cor="${k.s}" aria-label="${k.n}" aria-pressed="${p.id==="v-"+k.s}"><i style="background:${k.c}"></i></button>`).join("")}</div>` : ""}<button class="btn" type="button" data-add="${i}">${p.id ? "Adicionar" : p.br ? "Me avise" : "Orçar"}</button></article>`).join("");
   [...$("filtros").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === filtro));
 }
 $("filtros").innerHTML = ["Todos",...new Set(P.map(p=>p.c))].map(c=>`<button type="button">${c}</button>`).join("");
@@ -251,6 +303,7 @@ $("filtros").onclick = e => { const b = e.target.closest("button"); if (b) { fil
 document.querySelectorAll("[data-f]").forEach(a => a.addEventListener("click", () => { filtro = a.dataset.f; listar(); }));
 $("grid").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.cor) { const v = P.find(x=>x.cores); v.id = "v-"+b.dataset.cor; v.f = L+"viva-"+b.dataset.cor+"-1.webp"; listar(); return document.querySelector(`[data-cor="${b.dataset.cor}"]`).focus({preventScroll:true}); }
   if (b.dataset.add) return agir(P[b.dataset.add]);
   const p = P[b.dataset.ver];
   $("d-img").src = p.f; $("d-img").alt = p.n; $("d-col").textContent = p.c; $("d-nome").textContent = p.n;
@@ -263,21 +316,29 @@ $("d-x").onclick = () => $("det").close();
 $("det").onclick = e => { if (e.target === $("det")) $("det").close(); };
 listar();
 
-$("breve").innerHTML = Loja.PROXIMAS.filter(p => p.foto && !p.largo && !P.some(x => x.n === p.nome)).map(p => `<figure><img src="/home/img/r-${p.foto.replace("proxima-","")}.webp" alt="${p.nome}" loading="lazy"><figcaption>${p.nome}</figcaption></figure>`).join("");
+const BR = Loja.PROXIMAS.filter(p => p.foto);
+const arq = p => "/home/img/r-" + ({"proxima-cecilia":"santa-cecilia","proxima-evangelistas":"quatro-evangelistas"}[p.foto] || p.foto.replace("proxima-","")) + ".webp";
+$("breve").innerHTML = BR.map((p,i) => `<figure><img src="${arq(p)}" alt="${p.nome}" loading="lazy"><figcaption>${p.nome}</figcaption><button type="button" data-i="${i}">Me avise</button></figure>`).join("");
+$("breve").onclick = e => { const b = e.target.closest("button"); if (b) Loja.zap(`Olá! Vim pelo site da Talharia. Quero ser avisado quando chegar: ${BR[b.dataset.i].nome}.`); };
+$("rapido").innerHTML = P.slice(0,4).map(p => `<button type="button" data-id="${p.id}" aria-label="Adicionar ${p.n} à sacola"><img src="${p.f}" alt=""><span>${p.n}<small>${preco(p)} +</small></span></button>`).join("");
+$("rapido").onclick = e => { const b = e.target.closest("button"); if (b) Loja.por([b.dataset.id]); };
+$("q-cal").onclick = () => Loja.por(["c-calendario"]);
+$("falar").onclick = () => Loja.zap("Olá! Vim pelo site da Talharia.");
 
 /* banner rotativo */
 const slides = [...document.querySelectorAll(".slide")];
-let atual = 0, timer;
+let atual = 0, timer; const hero = document.querySelector(".hero");
 $("pontos").innerHTML = slides.map((_,i)=>`<button type="button" aria-label="Destaque ${i+1}"><i></i></button>`).join("");
 function ir(n){
   atual = (n + slides.length) % slides.length;
   slides.forEach((s,i) => { s.classList.toggle("on", i===atual); s.inert = i!==atual; });
   [...$("pontos").children].forEach((b,i) => { b.classList.remove("on"); if (i===atual) { void b.offsetWidth; b.classList.add("on"); } });
+  hero.classList.toggle("claro-on", slides[atual].classList.contains("claro"));
   clearTimeout(timer);
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches) timer = setTimeout(() => ir(atual+1), 6000);
 }
 $("pontos").onclick = e => { const b = e.target.closest("button"); if (b) ir([...$("pontos").children].indexOf(b)); };
-let x0 = null; const hero = document.querySelector(".hero");
+let x0 = null;
 hero.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
 hero.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) ir(atual + (d < 0 ? 1 : -1)); }, {passive:true});
 ir(0);
@@ -285,7 +346,6 @@ ir(0);
 /* entrada suave e posts carregados só quando chegam perto */
 const ver = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); ver.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll(".rv").forEach(e => ver.observe(e));
-$("posts").innerHTML = POSTS.map(p => `<iframe src="https://www.instagram.com/${p}/embed/" title="Publicação da Talharia no Instagram" loading="lazy"></iframe>`).join("");
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -3,9 +3,10 @@ const Loja = (() => {
 const BASE = document.currentScript.src.replace(/sacola\.js.*$/, "");
 /* ═══ EDITE AQUI: preços, peças e WhatsApp ═══
    Os preços também aparecem escritos em index.html e presenca/index.html. */
-const WHATSAPP = "5562985338606";
+const WHATSAPP = "5562985928423";
 const PRESENCA = 16;
 const VIVA = 45;
+const CALENDARIO = 90;
 const MINIS = [
   {id:"jesus", nome:"Jesus", texto:"Uma presença serena para acompanhar o seu dia.", alt:"Miniatura de Jesus sentado em um banquinho de madeira"},
   {id:"maria", nome:"Maria", texto:"Mãos em oração, perto de quem trabalha e de quem descansa.", alt:"Miniatura de Maria sentada em um banquinho de madeira"},
@@ -43,6 +44,8 @@ const PROD = {};
 MINIS.forEach(m => PROD["p-"+m.id] = {nome:"Presença | "+m.nome, preco:PRESENCA, foto:`${BASE}imagens/presenca-${m.id}.webp`});
 VERSOES.forEach(([s,n]) => PROD["v-"+s] = {nome:"Viva Intensamente, "+n, preco:VIVA, foto:`${BASE}imagens/viva-${s}-1.webp`});
 
+PROD["c-calendario"] = {nome:"Calendário Meus dias com Jesus", preco:CALENDARIO, foto:"/home/img/calendario-angulo.webp"};
+
 /* sacola: guardada só no aparelho de quem visita */
 let sacola = {};
 try {
@@ -68,7 +71,7 @@ function por(ids){
   desenhar(); aviso(); if (!$("gaveta").open) $("gaveta").showModal();
 }
 function aviso(erro){
-  $("aviso").textContent = erro || "Entrega e pagamento são combinados com a Fernanda.";
+  $("aviso").textContent = erro || "Entrega e pagamento são combinados pelo WhatsApp.";
   $("aviso").className = erro ? "erro" : "";
 }
 const zap = t => {
@@ -91,7 +94,7 @@ document.body.insertAdjacentHTML("beforeend", `<dialog id="gaveta" aria-labelled
     <footer id="g-pe" hidden>
       <div class="tot"><span>Total das peças</span><span class="preco" id="total"></span></div>
       <button class="btn wide" id="enviar" type="button">Enviar pedido no WhatsApp</button>
-      <p id="aviso" role="status">Entrega e pagamento são combinados com a Fernanda.</p>
+      <p id="aviso" role="status">Entrega e pagamento são combinados pelo WhatsApp.</p>
     </footer>
   </div>
 </dialog>`);
@@ -120,5 +123,5 @@ $("enviar").onclick = () => {
     + `\n\nTotal das peças: ${$("total").textContent}\nNome: ${nome}\nEntrega: ${envio ? "enviar para o CEP " + cep : "Goiânia ou região"}`);
 };
 desenhar();
-return {MINIS, TRIO, PROXIMAS, VERSOES, PRESENCA, brl, por, zap};
+return {PROD, MINIS, TRIO, PROXIMAS, VERSOES, PRESENCA, brl, por, zap};
 })();
