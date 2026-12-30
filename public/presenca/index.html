@@ -124,6 +124,13 @@ html{scroll-padding-top:104px}
 .fato p{color:var(--soft)}
 .duv{background:#fff}
 
+/* encomenda maior */
+.quais{margin:0;padding:0;border:0}
+.quais legend{padding:0;margin-bottom:8px;font-weight:500}
+.quais div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quais label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid #B9B4A7;border-radius:6px;font-weight:400}
+.quais input{width:20px;min-height:20px;height:20px;padding:0;accent-color:var(--noite)}
+
 /* final */
 .fim{position:relative;isolation:isolate;overflow:clip;color:#fff;background:linear-gradient(180deg,#0B1236,#1B3785);display:grid;justify-items:center;text-align:center;gap:24px;padding-block:clamp(72px,10vw,130px)}
 .fim .selo{width:min(380px,80%)}
@@ -206,10 +213,10 @@ footer{background:#0B1236}
     <h1>Jesus, Maria e José em miniatura, para ficar perto de você</h1>
     <p class="lead">Para a mesa, a estante e a cabeceira.</p>
     <div class="acoes">
-      <a class="btn cobre" href="#pecas">Escolher a minha, R$ 16,00</a>
-      <button class="btn vidro" data-trio type="button">Levar os três, R$ 48,00</button>
+      <a class="btn cobre" href="#pecas">Quero comprar</a>
+      <button class="btn vidro" data-encomenda type="button">Quero uma encomenda maior</button>
     </div>
-    <p class="como">Você escolhe aqui e fecha o pedido pelo WhatsApp.</p>
+    <p class="como">R$ 16,00 cada peça. Você escolhe aqui e fecha o pedido pelo WhatsApp.</p>
   </div>
   <div class="quadro" id="quadro"><img src="/presenca/imagens/lp-abertura.webp" alt="José, Jesus e Maria, miniaturas sentadas na beira de uma prateleira" width="1300" height="1300" fetchpriority="high"></div>
 </section>
@@ -276,7 +283,7 @@ footer{background:#0B1236}
     <details open><summary>Como eu pago?</summary><p>O pagamento é combinado pelo WhatsApp, depois que confirmamos o prazo e a entrega.</p></details>
     <details><summary>Vocês enviam para outras cidades?</summary><p>Informe seu CEP na sacola. O valor do frete é confirmado antes do pagamento.</p></details>
     <details><summary>A peça fica sentada sozinha?</summary><p>Ela foi pensada para a beira de uma superfície plana, como mesa, estante ou prateleira. No carro, use somente com o veículo parado.</p></details>
-    <details><summary>Preciso de várias para um grupo ou encontro.</summary><p>Fale com a gente pelo WhatsApp (62) 98592-8423 e conte a quantidade e a data.</p></details>
+    <details><summary>Preciso de várias para um grupo ou encontro.</summary><p>Fale com a gente pelo WhatsApp (62) 98592-8423 e conte a quantidade e a data.</p><p><button class="btn" data-encomenda type="button">Quero uma encomenda maior</button></p></details>
     <details><summary>E se eu quiser devolver?</summary><p>Nas compras feitas a distância, você pode desistir em até 7 dias depois de receber a peça. É só falar com a gente pelo WhatsApp.</p></details>
   </div>
 </section>
@@ -286,8 +293,8 @@ footer{background:#0B1236}
   <img class="selo" src="/presenca/marca/selo-presenca.webp" alt="" width="1000" height="524" loading="lazy">
   <h2>Quem vai ficar ao seu lado?</h2>
   <div class="acoes" style="justify-content:center">
-    <a class="btn cobre" href="#pecas">Escolher a minha, R$ 16,00</a>
-    <button class="btn vidro" data-trio type="button">Levar os três, R$ 48,00</button>
+    <a class="btn cobre" href="#pecas">Quero comprar</a>
+    <button class="btn vidro" data-encomenda type="button">Quero uma encomenda maior</button>
   </div>
 </section>
 </main>
@@ -296,7 +303,24 @@ footer{background:#0B1236}
   <span>A fé que toma forma.</span>
   <span><a href="https://wa.me/5562985928423">WhatsApp</a> &nbsp; <a href="https://www.instagram.com/talhariaoficial">Instagram</a></span>
 </footer>
-<div class="barra"><span>Cada peça<br>R$ 16,00</span><a class="btn cobre" href="#pecas">Escolher a minha</a></div>
+<div class="barra"><span>Cada peça<br>R$ 16,00</span><a class="btn cobre" href="#pecas">Quero comprar</a></div>
+
+<dialog id="encomenda" aria-labelledby="e-tit">
+  <div class="gav">
+    <header><h3 id="e-tit">Encomenda maior</h3><button id="e-fechar" type="button">Fechar</button></header>
+    <div class="corpo">
+      <p style="margin-top:20px;color:var(--soft)">Para grupo, paróquia, encontro, lembrança ou loja. Conte o que você precisa e a gente responde com valor e prazo.</p>
+      <form id="e-form">
+        <label for="e-nome">Seu nome<input id="e-nome" name="nome" autocomplete="name"></label>
+        <label for="e-qtd">Quantas peças, mais ou menos<input id="e-qtd" name="qtd" inputmode="numeric" maxlength="6" placeholder="Ex.: 50"></label>
+        <fieldset class="quais"><legend>Quais peças</legend><div id="e-pecas"></div></fieldset>
+        <label for="e-uso">Para que ocasião (opcional)<input id="e-uso" name="uso" placeholder="Ex.: primeira comunhão"></label>
+        <label for="e-data">Para quando (opcional)<input id="e-data" name="data" type="date"></label>
+      </form>
+    </div>
+    <footer><button class="btn wide" id="e-enviar" type="button">Pedir orçamento no WhatsApp</button><p id="e-aviso" role="status">Valor, prazo e entrega são combinados pelo WhatsApp.</p></footer>
+  </div>
+</dialog>
 
 <script src="/presenca/sacola.js"></script>
 <script>
@@ -320,6 +344,22 @@ document.getElementById("comfoto").innerHTML = PROXIMAS.filter(p => p.foto).map(
 px.innerHTML = PROXIMAS.filter(p => !p.foto).map(p => `<button type="button" data-n="${p.nome}">${p.nome}<span>Me avise</span></button>`).join("");
 px.parentElement.onclick = e => { const b = e.target.closest("[data-n]");
   if (b) zap(`Olá! Vim pela página da Coleção Presença. Me avise quando chegar: ${b.dataset.n}.`); };
+/* encomenda maior */
+const el = i => document.getElementById(i), enc = el("encomenda");
+el("e-pecas").innerHTML = MINIS.map(m => `<label><input type="checkbox" value="${m.nome}">${m.nome}</label>`).join("");
+document.querySelectorAll("[data-encomenda]").forEach(b => b.onclick = () => enc.showModal());
+el("e-fechar").onclick = () => enc.close();
+enc.onclick = e => { if (e.target === enc) enc.close(); };
+el("e-form").onsubmit = e => { e.preventDefault(); el("e-enviar").click(); };
+el("e-enviar").onclick = () => {
+  const v = i => el(i).value.trim(), diz = (t,erro) => { el("e-aviso").textContent = t; el("e-aviso").className = erro ? "erro" : ""; };
+  if (!v("e-nome")) { diz("Escreva seu nome para pedir o orçamento.", 1); return el("e-nome").focus(); }
+  if (!/^[1-9]\d*$/.test(v("e-qtd"))) { diz("Informe quantas peças você precisa, só com números.", 1); return el("e-qtd").focus(); }
+  diz("Valor, prazo e entrega são combinados pelo WhatsApp.");
+  const quais = [...enc.querySelectorAll(":checked")].map(c => c.value).join(", ");
+  zap(`Olá! Vim pela página da Coleção Presença e quero fazer uma encomenda maior.\n\nQuantidade: ${v("e-qtd")} peças\nPeças: ${quais || "ainda vou escolher"}`
+    + (v("e-uso") ? `\nOcasião: ${v("e-uso")}` : "") + (v("e-data") ? `\nPara: ${v("e-data").split("-").reverse().join("/")}` : "") + `\nNome: ${v("e-nome")}`);
+};
 /* cada palavra da frase acende conforme a rolagem */
 const f = document.getElementById("frase");
 f.innerHTML = f.textContent.split(" ").map((p,i) => `<span style="--n:${i}">${p}</span>`).join(" ");
