@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/presenca", destination: "/presenca/index.html" },
       { source: "/stl", destination: "/stl/index.html" },
+      { source: "/cadastro", destination: "/cadastro/index.html" },
       { source: "/calendario-obrigado", destination: "/calendario-obrigado/index.html" },
       { source: "/", destination: "/home/index.html" },
     ];
