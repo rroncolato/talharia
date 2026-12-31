@@ -194,7 +194,7 @@ body{background:var(--perg)}
   <div class="bento">
     <a class="rv" href="#catalogo" data-f="Presença"><img src="/presenca/imagens/presenca-familia.webp" alt="" loading="lazy"><span><b>Presença</b>Miniaturas, R$ 16,00</span></a>
     <a class="rv rec" href="#catalogo" data-f="Viva Intensamente"><img src="/home/img/viva-recorte.webp" alt="" loading="lazy"><span><b>Viva Intensamente</b>Dez versões, R$ 45,00</span></a>
-    <a class="rv" href="#calendario"><img src="/home/img/calendario-detalhe.webp" alt="" loading="lazy"><span><b>Meus dias com Jesus</b>Calendário de mesa, R$ 90,00<i data-oferta style="display:block;font-style:normal">Oferta de lançamento até 10/01</i></span></a>
+    <a class="rv" href="#calendario"><img src="/home/img/calendario-detalhe.webp" alt="" loading="lazy"><span><b>Meus dias com Jesus</b>Calendário de mesa, <em data-cal style="font-style:normal">R$ 90,00</em><i data-oferta style="display:block;font-style:normal">Oferta de lançamento até 10/01</i></span></a>
     <a class="rv" href="/craques"><img src="/home/img/trio.webp" style="object-position:50% 72%" alt="" loading="lazy"><span><b>Banco dos Craques</b>Mini mascotes, R$ 20,00</span></a>
     <a class="rv" href="#catalogo" data-f="Personalizados"><img src="/home/img/arvores.webp" alt="" loading="lazy"><span><b>Personalizados</b>Com o nome da família</span></a>
     <a class="rv" href="#catalogo" data-f="Decoração"><img src="/home/img/ele-vive.webp" alt="" loading="lazy"><span><b>Decoração de fé</b>Para a casa</span></a>
@@ -215,8 +215,8 @@ body{background:var(--perg)}
 </section>
 
 <section class="sec calend" id="calendario"><div class="duas">
-  <div><h2>Meus dias com Jesus</h2><p class="lead">Um calendário de mesa para virar à mão, com porta-canetas e a miniatura de Jesus no balanço, acompanhando cada dia do ano.</p><span class="oferta" data-oferta>Oferta especial de lançamento</span><p class="preco" style="margin-top:14px;font-size:32px">R$ 90,00</p><p data-oferta>Valor válido até 10 de janeiro de 2027.</p>
-    <div class="acoes"><button class="btn cobre pill" type="button" id="q-cal">Adicionar à sacola</button><a class="btn linha-b pill" href="/stl">Tenho impressora 3D</a></div></div>
+  <div><h2>Meus dias com Jesus</h2><p class="lead">Um calendário de mesa para virar à mão, com porta-canetas e a miniatura de Jesus no balanço, acompanhando cada dia do ano.</p><span class="oferta" data-oferta>Oferta especial de lançamento</span><p class="preco" data-cal style="margin-top:14px;font-size:32px">R$ 90,00</p><p data-oferta>Valor válido até 10 de janeiro de 2027.</p>
+    <div class="acoes"><button class="btn cobre pill" type="button" id="q-cal">Adicionar à sacola</button></div></div>
   <div class="fts"><img src="/home/img/calendario-frente.webp" alt="Calendário visto de frente, marcando 29 de dezembro" loading="lazy"><img src="/home/img/calendario-detalhe.webp" alt="Detalhe da miniatura de Jesus no balanço" loading="lazy"></div>
 </div></section>
 
@@ -301,8 +301,9 @@ $("faixa").innerHTML = "<div><span>Feito em família</span><span>Feito em Goiân
 
 /* catálogo */
 let filtro = "Todos";
-/* oferta de lançamento do calendário: os avisos somem sozinhos depois de 10/01/2027 (o preço fica em sacola.js) */
-const OFERTA = Date.now() < Date.parse("2027-01-11T00:00:00-03:00");
+/* oferta de lançamento do calendário: prazo e preços ficam em sacola.js; os avisos somem sozinhos */
+const {OFERTA} = Loja;
+document.querySelectorAll("[data-cal]").forEach(e => e.textContent = Loja.brl(Loja.CALENDARIO));
 if (!OFERTA) document.querySelectorAll("[data-oferta]").forEach(e => e.remove());
 const obs = p => OFERTA && p.id === "c-calendario" ? "<small>Oferta de lançamento até 10/01</small>" : "";
 const preco = p => p.id ? Loja.brl(Loja.PROD[p.id].preco) : p.br ? "Em breve" : "Sob consulta";

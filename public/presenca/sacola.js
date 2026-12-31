@@ -6,7 +6,9 @@ const BASE = document.currentScript.src.replace(/sacola\.js.*$/, "");
 const WHATSAPP = "5562985928423";
 const PRESENCA = 16;
 const VIVA = 45;
-const CALENDARIO = 90;
+/* calendário: R$ 90 na oferta de lançamento, até 10/01/2027; R$ 110 a partir de 11/01, sozinho */
+const OFERTA = Date.now() < Date.parse("2027-01-11T00:00:00-03:00");
+const CALENDARIO = OFERTA ? 90 : 110;
 const MINIS = [
   {id:"jesus", nome:"Jesus", texto:"Uma presença serena para acompanhar o seu dia.", alt:"Miniatura de Jesus sentado em um banquinho de madeira"},
   {id:"maria", nome:"Maria", texto:"Mãos em oração, perto de quem trabalha e de quem descansa.", alt:"Miniatura de Maria sentada em um banquinho de madeira"},
@@ -123,5 +125,5 @@ $("enviar").onclick = () => {
     + `\n\nTotal das peças: ${$("total").textContent}\nNome: ${nome}\nEntrega: ${envio ? "enviar para o CEP " + cep : "Goiânia ou região"}`);
 };
 desenhar();
-return {PROD, MINIS, TRIO, PROXIMAS, VERSOES, PRESENCA, brl, por, zap};
+return {OFERTA, CALENDARIO, PROD, MINIS, TRIO, PROXIMAS, VERSOES, PRESENCA, brl, por, zap};
 })();
