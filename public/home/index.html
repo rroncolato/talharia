@@ -118,6 +118,10 @@ body{background:var(--perg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.js .rv{opacity:1;transform:none}}
 
 /* ajustes da nova HOME */
+.oferta{display:inline-block;padding:7px 16px;border-radius:99px;background:var(--cobre);color:#14172A;font:500 15px/1.2 var(--jost)}
+.txt .oferta{margin-bottom:14px}.calend .oferta{margin-top:22px}
+.pr small{display:block;font:500 14px/1.3 var(--jost)}
+#d-pr small{display:block;margin-top:4px;font:500 16px/1.3 var(--jost)}
 .slide img{height:62%;object-position:50% 40%}
 .slide.claro{color:var(--ink);background:radial-gradient(circle at 70% 35%,#FBF7EC,#E6DCC4)}
 .slide.claro::after{display:none}.slide.claro .txt p{color:#4A4F62}
@@ -175,7 +179,7 @@ body{background:var(--perg)}
   <div class="slide on"><img src="/presenca/imagens/lp-abertura.webp" alt="José, Jesus e Maria, miniaturas sentadas em uma prateleira">
     <div class="txt"><h1>A fé que toma forma.</h1><p>Coleção Presença: miniaturas que sentam ao seu lado e ficam com você.</p><a class="btn cobre pill" href="#catalogo" data-f="Presença">Ver a Presença</a></div></div>
   <div class="slide cheio"><picture><source media="(max-width:759px)" srcset="/home/img/calendario-angulo.webp"><img src="/home/img/calendario-largo.webp" alt="Calendário de mesa verde com Jesus sentado em um balanço"></picture>
-    <div class="txt"><h2>Meus dias com Jesus.</h2><p>O calendário de mesa que você vira à mão, um dia por vez.</p><a class="btn cobre pill" href="#calendario">Conhecer o calendário</a></div></div>
+    <div class="txt"><span class="oferta" data-oferta>Oferta especial de lançamento</span><h2>Meus dias com Jesus.</h2><p>O calendário de mesa que você vira à mão, um dia por vez.<span data-oferta> R$ 90,00 até 10 de janeiro.</span></p><a class="btn cobre pill" href="#calendario">Conhecer o calendário</a></div></div>
   <div class="slide claro"><div class="gigante" aria-hidden="true">VIVA</div><img src="/home/img/viva-recorte.webp" alt="Peça Viva Intensamente vermelha, uma mão com três dedos erguidos">
     <div class="txt"><h2>Viva Intensamente.</h2><p>Não basta existir. É preciso fazer a vida valer a pena.</p><a class="btn cobre pill" href="#catalogo" data-f="Viva Intensamente">Escolher a minha cor</a></div></div>
   <div class="slide"><img src="/home/img/trio.webp" style="object-position:50% 68%" alt="Três mini mascotes de futebol sentados no banco de reservas">
@@ -190,7 +194,7 @@ body{background:var(--perg)}
   <div class="bento">
     <a class="rv" href="#catalogo" data-f="Presença"><img src="/presenca/imagens/presenca-familia.webp" alt="" loading="lazy"><span><b>Presença</b>Miniaturas, R$ 16,00</span></a>
     <a class="rv rec" href="#catalogo" data-f="Viva Intensamente"><img src="/home/img/viva-recorte.webp" alt="" loading="lazy"><span><b>Viva Intensamente</b>Dez versões, R$ 45,00</span></a>
-    <a class="rv" href="#calendario"><img src="/home/img/calendario-detalhe.webp" alt="" loading="lazy"><span><b>Meus dias com Jesus</b>Calendário de mesa, R$ 90,00</span></a>
+    <a class="rv" href="#calendario"><img src="/home/img/calendario-detalhe.webp" alt="" loading="lazy"><span><b>Meus dias com Jesus</b>Calendário de mesa, R$ 90,00<i data-oferta style="display:block;font-style:normal">Oferta de lançamento até 10/01</i></span></a>
     <a class="rv" href="/craques"><img src="/home/img/trio.webp" style="object-position:50% 72%" alt="" loading="lazy"><span><b>Banco dos Craques</b>Mini mascotes, R$ 20,00</span></a>
     <a class="rv" href="#catalogo" data-f="Personalizados"><img src="/home/img/arvores.webp" alt="" loading="lazy"><span><b>Personalizados</b>Com o nome da família</span></a>
     <a class="rv" href="#catalogo" data-f="Decoração"><img src="/home/img/ele-vive.webp" alt="" loading="lazy"><span><b>Decoração de fé</b>Para a casa</span></a>
@@ -211,7 +215,7 @@ body{background:var(--perg)}
 </section>
 
 <section class="sec calend" id="calendario"><div class="duas">
-  <div><h2>Meus dias com Jesus</h2><p class="lead">Um calendário de mesa para virar à mão, com porta-canetas e a miniatura de Jesus no balanço, acompanhando cada dia do ano.</p><p class="preco" style="margin-top:22px;font-size:32px">R$ 90,00</p>
+  <div><h2>Meus dias com Jesus</h2><p class="lead">Um calendário de mesa para virar à mão, com porta-canetas e a miniatura de Jesus no balanço, acompanhando cada dia do ano.</p><span class="oferta" data-oferta>Oferta especial de lançamento</span><p class="preco" style="margin-top:14px;font-size:32px">R$ 90,00</p><p data-oferta>Valor válido até 10 de janeiro de 2027.</p>
     <div class="acoes"><button class="btn cobre pill" type="button" id="q-cal">Adicionar à sacola</button><a class="btn linha-b pill" href="/stl">Tenho impressora 3D</a></div></div>
   <div class="fts"><img src="/home/img/calendario-frente.webp" alt="Calendário visto de frente, marcando 29 de dezembro" loading="lazy"><img src="/home/img/calendario-detalhe.webp" alt="Detalhe da miniatura de Jesus no balanço" loading="lazy"></div>
 </div></section>
@@ -297,12 +301,16 @@ $("faixa").innerHTML = "<div><span>Feito em família</span><span>Feito em Goiân
 
 /* catálogo */
 let filtro = "Todos";
+/* oferta de lançamento do calendário: os avisos somem sozinhos depois de 10/01/2027 (o preço fica em sacola.js) */
+const OFERTA = Date.now() < Date.parse("2027-01-11T00:00:00-03:00");
+if (!OFERTA) document.querySelectorAll("[data-oferta]").forEach(e => e.remove());
+const obs = p => OFERTA && p.id === "c-calendario" ? "<small>Oferta de lançamento até 10/01</small>" : "";
 const preco = p => p.id ? Loja.brl(Loja.PROD[p.id].preco) : p.br ? "Em breve" : "Sob consulta";
 const agir = p => p.id ? Loja.por([p.id]) : Loja.zap(p.br ? `Olá! Vim pelo site da Talharia. Quero ser avisado quando chegar: ${p.n}.` : `Olá! Vim pelo site da Talharia e quero saber sobre: ${p.n}.`);
 function listar(){
   $("grid").innerHTML = P.map((p,i) => filtro !== "Todos" && p.c !== filtro ? "" : `<article class="card">
     <button class="ft" type="button" data-ver="${i}" aria-label="Ver ${p.n}"><img src="${p.f}" alt="${p.n}" loading="lazy">${p.ex ? '<img class="selo-c" src="/home/img/selo-preto.webp" alt="Coleção Original">' : ""}</button>
-    <h3>${p.n}</h3><p class="pr">${preco(p)}</p>${p.cores ? `<div class="bol">${COR.map(k=>`<button type="button" data-cor="${k.s}" aria-label="${k.n}" aria-pressed="${p.id==="v-"+k.s}"><i style="background:${k.c}"></i></button>`).join("")}</div>` : ""}<button class="btn" type="button" data-add="${i}">${p.id ? "Adicionar" : p.br ? "Me avise" : "Orçar"}</button></article>`).join("");
+    <h3>${p.n}</h3><p class="pr">${preco(p)}${obs(p)}</p>${p.cores ? `<div class="bol">${COR.map(k=>`<button type="button" data-cor="${k.s}" aria-label="${k.n}" aria-pressed="${p.id==="v-"+k.s}"><i style="background:${k.c}"></i></button>`).join("")}</div>` : ""}<button class="btn" type="button" data-add="${i}">${p.id ? "Adicionar" : p.br ? "Me avise" : "Orçar"}</button></article>`).join("");
   [...$("filtros").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === filtro));
 }
 $("filtros").innerHTML = ["Todos",...new Set(P.map(p=>p.c))].map(c=>`<button type="button">${c}</button>`).join("");
@@ -314,7 +322,7 @@ $("grid").onclick = e => {
   if (b.dataset.add) return agir(P[b.dataset.add]);
   const p = P[b.dataset.ver];
   $("d-img").src = p.f; $("d-img").alt = p.n; $("d-col").textContent = p.c; $("d-nome").textContent = p.n;
-  $("d-txt").textContent = p.t; $("d-fic").innerHTML = [...(p.d||[]),"Impressão 3D em PLA, feita em família, em Goiânia"].map(x=>`<li>${x}</li>`).join(""); $("d-pr").textContent = preco(p); $("d-selo").hidden = !p.ex;
+  $("d-txt").textContent = p.t; $("d-fic").innerHTML = [...(p.d||[]),"Impressão 3D em PLA, feita em família, em Goiânia"].map(x=>`<li>${x}</li>`).join(""); $("d-pr").innerHTML = preco(p) + obs(p); $("d-selo").hidden = !p.ex;
   $("d-acao").textContent = p.id ? "Adicionar à sacola" : p.br ? "Me avise pelo WhatsApp" : "Pedir orçamento no WhatsApp";
   $("d-acao").onclick = () => { $("det").close(); agir(p); };
   $("det").showModal();
